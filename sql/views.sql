@@ -6,7 +6,7 @@
 -- changes an existing run. Each view states its grain; never join two views at different grains and
 -- then count rows.
 
-DROP VIEW IF EXISTS pbi_patch_changes, pbi_evidence, pbi_daily_feedback, pbi_features, pbi_source_results,
+DROP VIEW IF EXISTS v_quality_checks, pbi_patch_changes, pbi_evidence, pbi_daily_feedback, pbi_features, pbi_source_results,
     pbi_sources, pbi_updates,
     v_latest_update_results, v_update_reception, v_feature_reasons, v_source_reception,
     v_author_reactions, v_feature_authors, v_observations, v_run_feedback CASCADE;
@@ -301,6 +301,92 @@ SELECT DISTINCT ON (update_id) *
 FROM v_update_reception
 WHERE run_status IN ('completed', 'partial')
 ORDER BY update_id, run_id DESC;
+
+-- Grain: one row per (game, check), across every run of that game.
+-- integrity checks should always find 0 rows (status pass, otherwise FAIL); info checks report counts.
+CREATE VIEW v_quality_checks AS
+SELECT g.app_id, c.kind, c.check_name, c.affected, c.detail,
+       CASE WHEN c.kind = 'info' THEN 'info' WHEN c.affected = 0 THEN 'pass' ELSE 'FAIL' END AS status
+FROM games g
+CROSS JOIN LATERAL (
+    SELECT 1 AS sort, 'integrity' AS kind, 'Eligible feedback outside its update window' AS check_name,
+           count(*) AS affected, NULL::text AS detail
+    FROM run_feedback rf
+    JOIN runs r USING (run_id)
+    JOIN run_updates ru USING (run_id, update_id)
+    JOIN feedback_items fi ON fi.feedback_id = rf.feedback_id
+    WHERE r.app_id = g.app_id AND rf.eligibility = 'eligible'
+      AND NOT (fi.created_at >= ru.window_start AND fi.created_at < COALESCE(ru.window_end, r.cutoff_at))
+    UNION ALL
+    SELECT 2, 'integrity', 'Feedback dated after it was collected', count(*), NULL
+    FROM feedback_items
+    WHERE app_id = g.app_id AND created_at > first_observed_at + interval '5 minutes'
+    UNION ALL
+    SELECT 3, 'integrity', 'Assessment made from different text than the analyzed version', count(*), NULL
+    FROM run_feedback rf
+    JOIN runs r USING (run_id)
+    JOIN feedback_versions fv ON fv.version_id = rf.version_id
+    JOIN ai_assessments a ON a.assessment_id = rf.assessment_id
+    WHERE r.app_id = g.app_id AND a.text_sha256 <> fv.text_sha256
+    UNION ALL
+    SELECT 4, 'integrity', 'Evidence quote not found in the feedback text', count(*), NULL
+    FROM v_run_feedback rf
+    JOIN runs r USING (run_id)
+    JOIN feature_observations o ON o.assessment_id = rf.assessment_id
+    WHERE r.app_id = g.app_id  -- same whitespace-collapsing match the extraction validator uses
+      AND position(btrim(regexp_replace(o.evidence, '\s+', ' ', 'g'))
+                   IN btrim(regexp_replace(rf.text, '\s+', ' ', 'g'))) = 0
+    UNION ALL
+    SELECT 5, 'integrity', 'Eligible items never analyzed in a finished run', count(*), NULL
+    FROM run_feedback rf
+    JOIN runs r USING (run_id)
+    WHERE r.app_id = g.app_id AND r.status IN ('completed', 'partial')
+      AND rf.eligibility = 'eligible' AND rf.analysis_status = 'pending'
+    UNION ALL
+    SELECT 6, 'integrity', 'Populations out of order (analyzed > eligible, or qualifying > analyzed authors)',
+           count(*), NULL
+    FROM v_source_reception s
+    JOIN runs r USING (run_id)
+    WHERE r.app_id = g.app_id AND (s.analyzed > s.eligible OR s.qualifying_update_authors > s.analyzed_authors)
+    UNION ALL
+    SELECT 7, 'info', 'Model answers that failed validation', COALESCE(sum(n), 0)::bigint,
+           string_agg(reason || ' ' || n, ', ' ORDER BY n DESC)
+    FROM (SELECT CASE WHEN error LIKE '%not an exact quote%' THEN 'evidence not quoted'
+                      WHEN error LIKE '%not valid JSON%' THEN 'invalid JSON'
+                      WHEN error LIKE '%not a listed change%' THEN 'unknown change id'
+                      WHEN error LIKE '%must be one of%' THEN 'invalid value'
+                      ELSE 'other' END AS reason, count(*) AS n
+          FROM ai_assessments WHERE app_id = g.app_id AND status = 'failed' GROUP BY 1) f
+    UNION ALL
+    SELECT 8, 'info', 'Exclusions across all runs (an item in two runs counts twice)', COALESCE(sum(n), 0)::bigint,
+           string_agg(exclusion_reason || ' ' || n, ', ' ORDER BY n DESC)
+    FROM (SELECT exclusion_reason, count(*) AS n FROM run_feedback rf JOIN runs r USING (run_id)
+          WHERE r.app_id = g.app_id AND rf.eligibility = 'excluded' GROUP BY 1) x
+    UNION ALL
+    SELECT 9, 'info', 'Analyzed items with an unknown author', count(*), NULL
+    FROM run_feedback rf
+    JOIN runs r USING (run_id)
+    JOIN feedback_items fi ON fi.feedback_id = rf.feedback_id
+    WHERE r.app_id = g.app_id AND rf.analysis_status = 'succeeded' AND fi.author_id IS NULL
+    UNION ALL
+    SELECT 10, 'info', 'Sources that stopped early (not capped) or were unavailable', count(*),
+           string_agg(DISTINCT rs.status, ', ')
+    FROM run_sources rs
+    JOIN runs r USING (run_id)
+    WHERE r.app_id = g.app_id AND (rs.status = 'unavailable' OR (rs.status = 'partial' AND NOT rs.capped))
+    UNION ALL
+    SELECT 11, 'info', 'Analyzed updates with uncertain windows or a simultaneous release', count(*), NULL
+    FROM run_updates ru
+    JOIN runs r USING (run_id)
+    WHERE r.app_id = g.app_id AND (ru.window_status = 'uncertain' OR ru.simultaneous_release)
+    UNION ALL
+    SELECT 12, 'info', 'Analyzed updates with missing or later-edited patch notes', count(*),
+           string_agg(DISTINCT notes_status, ', ')
+    FROM run_updates ru
+    JOIN runs r USING (run_id)
+    WHERE r.app_id = g.app_id AND ru.notes_status IN ('missing', 'edited_after_window')
+) c
+ORDER BY g.app_id, c.sort;
 
 -- ---------------------------------------------------------------------------
 -- Power BI views (pbi_*): the stable contract the report imports. Each holds only the latest completed
