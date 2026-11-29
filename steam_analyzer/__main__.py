@@ -81,6 +81,14 @@ def _print_run(conn, run_id: int) -> int:
     return 0 if run["status"] in ("completed", "partial") else 1
 
 
+def _print_quality(conn, app_id: int) -> int:
+    rows = conn.execute("SELECT status, affected, check_name, detail FROM v_quality_checks WHERE app_id = %s",
+                        (app_id,)).fetchall()
+    for status, affected, name, detail in rows:
+        print(f"[{status.upper():4}] {name}: {affected}" + (f" ({detail})" if detail else ""))
+    return 1 if any(status == "FAIL" for status, *_ in rows) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # titles and feedback contain emoji
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -100,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     show = sub.add_parser("results", help="print a run's results")
     show.add_argument("run_id", type=int)
     sub.add_parser("demo", help="load the SYNTHETIC demo game and run it end to end (no Steam or Ollama needed)")
+    sub.add_parser("quality", help="run the data quality checks for the configured game")
     args = parser.parse_args(argv)
 
     settings = load_settings()
@@ -141,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "process":
             run_id = args.run_id
             pipeline.process(conn, run_id, settings)
+        elif args.command == "quality":
+            return _print_quality(conn, settings.steam_app_id)
         elif args.command == "cancel":
             pipeline.request_cancel(conn, args.run_id)
             print(f"Cancel requested. Run {args.run_id} stops after the item it is working on; "
