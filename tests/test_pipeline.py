@@ -285,6 +285,27 @@ def test_power_bi_views_hold_the_latest_finished_run_once_per_key(processed):  #
                         (update_id,)).fetchone() == (3, 5, "Scope zoom reduced.")
 
 
+def quality(conn):
+    return {name: (status, affected, detail) for status, affected, name, detail in conn.execute(
+        "SELECT status, affected, check_name, detail FROM v_quality_checks WHERE app_id = %s", (TEST_APP,))}
+
+
+def test_quality_checks_pass_on_a_clean_run_and_catch_a_quote_that_is_not_in_the_text(processed):
+    conn, _, _, run_id = processed
+    checks = quality(conn)
+    assert [name for name, (status, *_) in checks.items() if status == "FAIL"] == []
+    assert checks["Exclusions across all runs (an item in two runs counts twice)"][1:] \
+        == (4, "outside_window 3, edited_after_window 1")
+    assert checks["Model answers that failed validation"][1:] == (1, "evidence not quoted 1")  # review F
+    assert checks["Analyzed items with an unknown author"][1] == 1
+
+    conn.execute("""UPDATE feature_observations SET evidence = 'words nobody wrote'
+                    WHERE assessment_id = (SELECT assessment_id FROM run_feedback
+                                           WHERE run_id = %s AND source_item_id = 'A')""", (run_id,))
+    assert quality(conn)["Evidence quote not found in the feedback text"][:2] == ("FAIL", 2)
+    conn.rollback()
+
+
 def eligible_counts(conn, run_id):
     return conn.execute("""SELECT count(*), count(*) FILTER (WHERE analysis_status <> 'pending') FROM run_feedback
                            WHERE run_id = %s AND eligibility = 'eligible'""", (run_id,)).fetchone()
