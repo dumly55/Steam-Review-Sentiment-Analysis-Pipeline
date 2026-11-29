@@ -5,6 +5,7 @@ Uses the fake app id 999000001, deletes everything it creates, and is skipped wi
 Small label thresholds are set in the run config so a handful of synthetic authors can produce labels.
 """
 
+import csv
 import time
 
 import psycopg
@@ -20,6 +21,7 @@ from steam_analyzer.extraction import ExtractorUnavailable
 from steam_analyzer.pipeline import process_run, request_cancel
 from steam_analyzer.runs import create_run
 from steam_analyzer.steam_sources import STEAMID64_BASE
+from steam_analyzer.validation import EXPORT_COLUMNS, LabelError, export_sample, score_labels
 
 TEST_APP = 999_000_001
 DAY, HOUR = 86_400, 3_600
@@ -303,6 +305,53 @@ def test_quality_checks_pass_on_a_clean_run_and_catch_a_quote_that_is_not_in_the
                     WHERE assessment_id = (SELECT assessment_id FROM run_feedback
                                            WHERE run_id = %s AND source_item_id = 'A')""", (run_id,))
     assert quality(conn)["Evidence quote not found in the feedback text"][:2] == ("FAIL", 2)
+    conn.rollback()
+
+
+def rewrite_csv(path, change):
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        change(row)
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def test_label_export_is_blind_and_scoring_compares_with_the_stored_answers(processed, tmp_path):
+    conn, _, _, run_id = processed
+    path = tmp_path / "labels.csv"
+    assert export_sample(conn, run_id, path) == 20  # every analyzed item: 5 reviews and 15 comments
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        assert next(csv.reader(f)) == EXPORT_COLUMNS  # no model answer in the file
+    with pytest.raises(LabelError, match="never overwritten"):
+        export_sample(conn, run_id, path)
+
+    answers = dict(conn.execute("SELECT assessment_id::text, overall_sentiment FROM ai_assessments WHERE app_id = %s",
+                                (TEST_APP,)).fetchall())
+
+    def label(row):  # agree with the model everywhere except row 1's sentiment
+        row["human_sentiment"] = "unclear" if row["sample_id"] == "1" else answers[row["assessment_id"]]
+        row["human_relevance"] = "explicit_update"
+    rewrite_csv(path, label)
+    report = score_labels(conn, path)
+    assert "Labeled 20 of 20" in report and "Agreement: 19 of 20 (95%)" in report
+    assert "Agreement: 20 of 20 (100%). Cohen's kappa: not defined" in report  # relevance: one class only
+    assert (tmp_path / "labels_report.md").read_text(encoding="utf-8") == report
+
+    observations = tmp_path / "labels_observations.csv"  # written now that every row is labeled
+    rewrite_csv(observations, lambda row: row.update(correct="yes"))
+    # 6 review observations (A has 2; B, M, C, L one each) and one for each of the 15 comments
+    assert "21 of 21 extracted observations judged correct (100%)" in score_labels(conn, path)
+
+    rewrite_csv(path, lambda row: row.update(human_sentiment="great"))
+    with pytest.raises(LabelError, match="human_sentiment 'great'"):
+        score_labels(conn, path)
+
+    conn.execute("UPDATE games SET is_synthetic = TRUE WHERE app_id = %s", (TEST_APP,))
+    with pytest.raises(LabelError, match="synthetic"):
+        export_sample(conn, run_id, tmp_path / "demo.csv")
     conn.rollback()
 
 
