@@ -109,6 +109,12 @@ def main(argv: list[str] | None = None) -> int:
     show.add_argument("run_id", type=int)
     sub.add_parser("demo", help="load the SYNTHETIC demo game and run it end to end (no Steam or Ollama needed)")
     sub.add_parser("quality", help="run the data quality checks for the configured game")
+    export = sub.add_parser("label-export", help="write a blind CSV of a run's real feedback for human labeling")
+    export.add_argument("run_id", type=int)
+    export.add_argument("--size", type=int, default=100, help="items to sample (default 100)")
+    export.add_argument("--seed", type=int, default=7, help="random seed, so the same sample can be drawn again")
+    score = sub.add_parser("label-score", help="compare the filled-in human labels with the model's answers")
+    score.add_argument("csv_path")
     args = parser.parse_args(argv)
 
     settings = load_settings()
@@ -152,6 +158,24 @@ def main(argv: list[str] | None = None) -> int:
             pipeline.process(conn, run_id, settings)
         elif args.command == "quality":
             return _print_quality(conn, settings.steam_app_id)
+        elif args.command in ("label-export", "label-score"):
+            from pathlib import Path
+
+            from steam_analyzer import validation
+
+            try:
+                if args.command == "label-export":
+                    path = validation.LABEL_DIR / f"run_{args.run_id}_labels.csv"
+                    n = validation.export_sample(conn, args.run_id, path, args.size, args.seed)
+                    print(f"Wrote {n} items to {path}\nFill human_sentiment and human_relevance (see "
+                          "docs/validation.md), save as CSV UTF-8, then run: "
+                          f"python -m steam_analyzer label-score {path}")
+                else:
+                    print(validation.score_labels(conn, Path(args.csv_path)))
+            except validation.LabelError as exc:
+                print(exc)
+                return 1
+            return 0
         elif args.command == "cancel":
             pipeline.request_cancel(conn, args.run_id)
             print(f"Cancel requested. Run {args.run_id} stops after the item it is working on; "
