@@ -12,7 +12,7 @@ import pytest
 from db_helpers import DATABASE_URL, cleanup_app, event, pager, postgres_reachable, quick_analysis
 from streamlit.testing.v1 import AppTest
 
-from steam_analyzer import catalog_store, pipeline, runs
+from steam_analyzer import catalog_store, pipeline, runs, steam_sources
 from steam_analyzer.collectors import Sources
 from steam_analyzer.db import init_db
 from steam_analyzer.demo import ScriptedExtractor, render_comment_page
@@ -125,3 +125,32 @@ def test_progress_cancel_and_resume_controls(app):
     at.run()  # the worker is gone and the run never finished: offer to resume it
     assert not at.exception
     assert at.button(key=f"resume_{run_id}")
+
+
+def test_adding_a_game_from_a_store_link_loads_its_updates(app, monkeypatch):
+    at, conn = app
+    other = 999_000_001
+    cleanup_app(conn, other)
+    loaded = []
+
+    def fake_refresh(conn, app_id):  # stands in for reading the announcement history from Steam
+        loaded.append(app_id)
+        return catalog_store.refresh_catalog(conn, app_id, pager([event("other1", int(time.time()) - DAY,
+                                                                         "Update 2.0.0", 13)]))
+    monkeypatch.setattr(steam_sources, "fetch_app_details", lambda session, app_id: {"type": "game",
+                                                                                     "name": "Other test game"})
+    monkeypatch.setattr(catalog_store, "live_refresh", fake_refresh)
+    try:
+        at.text_input(key="game_link").input("https://store.steampowered.com/app/999000001/Other_Test_Game/")
+        at.button(key="add_game_button").click().run()
+        assert not at.exception
+        assert loaded == [other] and at.selectbox(key="game").value == other
+        assert conn.execute("SELECT name FROM games WHERE app_id = %s", (other,)).fetchone() == ("Other test game",)
+        assert "**0 of 1**" in selected_text(at)  # the new game's own catalog
+
+        at.text_input(key="game_link").input("https://store.steampowered.com/bundle/232/")
+        at.button(key="add_game_button").click().run()
+        assert any("isn't a Steam store link" in e.value for e in at.error)
+        assert at.selectbox(key="game").value == other  # a bad link changes nothing
+    finally:
+        cleanup_app(conn, other)
