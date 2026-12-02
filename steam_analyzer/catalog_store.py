@@ -98,6 +98,25 @@ def refresh_catalog(
     return RefreshResult(refresh_id, "complete", len(seen), pages, news_count)
 
 
+def add_game(conn: psycopg.Connection, link: str) -> tuple[int, str]:
+    """Register the game a Steam link points to, so its catalog can be loaded. Returns (app id, name).
+
+    Raises ValueError with a message for the user when the link is not a Steam game."""
+    app_id = steam.parse_app_id(link)
+    if app_id is None:
+        raise ValueError("That isn't a Steam store link. Copy it from the game's store page, for example "
+                         "https://store.steampowered.com/app/553850/HELLDIVERS_2/")
+    details = steam.fetch_app_details(make_session(), app_id)
+    if details is None:
+        raise ValueError(f"Steam has no store page for app {app_id}.")
+    if details.get("type") != "game":
+        raise ValueError(f"App {app_id} is a {details.get('type')}, not a game, so it has no updates of its own.")
+    conn.execute("INSERT INTO games (app_id, name) VALUES (%s, %s) ON CONFLICT (app_id) DO NOTHING",
+                 (app_id, details["name"]))
+    conn.commit()
+    return app_id, details["name"]
+
+
 def live_refresh(conn: psycopg.Connection, app_id: int) -> RefreshResult:
     session = make_session()
     return refresh_catalog(
