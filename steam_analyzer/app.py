@@ -6,11 +6,12 @@ which freezes the run and starts a background worker (`python -m steam_analyzer 
 
 import pandas as pd
 import psycopg
+import requests
 import streamlit as st
 
 from steam_analyzer import demo, pipeline, results as res, steam_sources as steam
 from steam_analyzer.catalog import RELEASE_TYPE_LABELS, compute_windows, format_utc as fmt
-from steam_analyzer.catalog_store import live_refresh, load_catalog
+from steam_analyzer.catalog_store import add_game, live_refresh, load_catalog
 from steam_analyzer.config import analysis_config, load_settings
 from steam_analyzer.runs import RunError, create_run, latest_run_status
 
@@ -27,6 +28,7 @@ def badge(label: str) -> str:
 
 SYNTHETIC_BANNER = ("**SYNTHETIC DEMO DATA.** An invented game with invented reviews and comments, analyzed by a "
                     "script instead of a model. Nothing shown here is a real finding.")
+DB_DOWN = "Cannot reach PostgreSQL: {}\n\nRun `python -m steam_analyzer preflight` for details."
 
 st.set_page_config(page_title="Steam Update Reception", page_icon="🎮", layout="wide")
 # Colours live in .streamlit/config.toml; this only adds the background glow and the gradient title.
@@ -43,12 +45,6 @@ state = st.session_state
 state.setdefault("selected", set())
 state.setdefault("editor_version", 0)
 
-st.sidebar.header("🎮 Data source")
-demo_mode = st.sidebar.toggle("Synthetic demo data", key="demo_mode",
-                              help="Try the whole pipeline offline on an invented game. No Steam or Ollama needed.")
-APP_ID = demo.DEMO_APP_ID if demo_mode else settings.steam_app_id
-
-
 def connect() -> psycopg.Connection:
     return psycopg.connect(settings.database_url)
 
@@ -58,9 +54,45 @@ def reset_editor(selected: set[int]) -> None:
     state.editor_version += 1  # a new editor key makes the table redraw from `selected`
 
 
+st.sidebar.header("🎮 Data source")
+demo_mode = st.sidebar.toggle("Synthetic demo data", key="demo_mode",
+                              help="Try the whole pipeline offline on an invented game. No Steam or Ollama needed.")
+if demo_mode:
+    APP_ID, GAME_NAME = demo.DEMO_APP_ID, "synthetic demo game"
+else:
+    picker = st.sidebar.container()  # filled after the form below, so a game added just now is already listed
+    with st.sidebar.form("add_game", clear_on_submit=True, border=False):
+        link = st.text_input("Add another game", key="game_link", placeholder="Paste a Steam store link")
+        submitted = st.form_submit_button("Add game", key="add_game_button", icon=":material/add:")
+    if submitted and link.strip():
+        try:
+            with st.spinner("Looking up the game and reading its announcement history from Steam..."), \
+                    connect() as conn:
+                app_id, name = add_game(conn, link)
+                result = live_refresh(conn, app_id)
+        except (ValueError, requests.RequestException, psycopg.Error) as exc:
+            st.sidebar.error(str(exc))
+        else:
+            state.game = app_id
+            if result.status == "complete":
+                st.sidebar.success(f"Added {name}. Pick its updates on the right.")
+            else:
+                st.sidebar.error(f"Added {name}, but reading its announcements failed ({result.error}). "
+                                 "Try Load / refresh updates.")
+    try:
+        with connect() as conn:
+            games = dict(conn.execute("SELECT app_id, name FROM games WHERE NOT is_synthetic ORDER BY name"))
+    except psycopg.Error as exc:
+        st.error(DB_DOWN.format(exc))
+        st.stop()
+    games.setdefault(settings.steam_app_id, f"Steam app {settings.steam_app_id}")
+    if state.get("game") not in games:
+        state.game = settings.steam_app_id
+    APP_ID = picker.selectbox("Game", list(games), format_func=games.get, key="game")
+    GAME_NAME = games[APP_ID]
+
 st.title("Steam Update Reception Analyzer")
-st.caption(f"How players reacted to each game update, measured by a local AI · "
-           f"{'synthetic demo game' if demo_mode else f'Steam app {APP_ID}'} · all times are UTC")
+st.caption(f"How players reacted to each game update, measured by a local AI · {GAME_NAME} · all times are UTC")
 if demo_mode:
     st.warning(SYNTHETIC_BANNER, icon="🧪")
 
@@ -81,7 +113,7 @@ try:
         run_status = latest_run_status(conn, APP_ID)
         busy = pipeline.worker_active(conn, APP_ID)
 except psycopg.Error as exc:
-    st.error(f"Cannot reach PostgreSQL: {exc}\n\nRun `python -m steam_analyzer preflight` for details.")
+    st.error(DB_DOWN.format(exc))
     st.stop()
 
 if catalog.refresh_id is None:
@@ -136,7 +168,7 @@ with st.container(horizontal=True):
 
 edited = st.data_editor(
     table,
-    key=f"catalog_editor_{state.editor_version}",
+    key=f"catalog_editor_{APP_ID}_{state.editor_version}",  # per game, so ticks never carry over
     hide_index=True,
     width="stretch",
     height=420 if len(table) > 10 else "auto",  # short catalogs (the demo) without empty rows
