@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from steam_analyzer.steam_sources import STEAMID64_BASE, comment_html_to_text, parse_comment_page
+from steam_analyzer.steam_sources import STEAMID64_BASE, comment_html_to_text, parse_app_id, parse_comment_page
 
 FIXTURE = (Path(__file__).parent / "fixtures" / "comment_page_synthetic.html").read_text(encoding="utf-8")
 
@@ -43,3 +43,12 @@ def test_missing_timestamp_fails_loudly():
 
 def test_comment_html_to_text_strips_tags():
     assert comment_html_to_text("a<br>b <b>c</b> &lt;d&gt;") == "a\nb c <d>"
+
+
+def test_app_id_from_store_and_community_links():
+    assert parse_app_id("https://store.steampowered.com/app/553850/HELLDIVERS_2/") == 553850
+    assert parse_app_id("store.steampowered.com/app/892970") == 892970
+    assert parse_app_id("https://steamcommunity.com/app/892970/reviews/") == 892970
+    assert parse_app_id("  553850 ") == 553850
+    assert parse_app_id("https://store.steampowered.com/bundle/232/") is None
+    assert parse_app_id("valheim") is None
