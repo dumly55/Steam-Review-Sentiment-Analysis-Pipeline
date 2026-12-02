@@ -20,6 +20,8 @@ NEWS_URL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
 COMMENTS_URL = "https://steamcommunity.com/app/{app_id}/eventcomments/{topic_id}/"
 # The store page takes the event gid; the announcement gid opens a generic news hub instead.
 ANNOUNCEMENT_URL = "https://store.steampowered.com/news/app/{app_id}/view/{event_gid}"
+APP_DETAILS_URL = "https://store.steampowered.com/api/appdetails"
+_APP_LINK = re.compile(r"(?:steampowered\.com|steamcommunity\.com)/app/(\d+)", re.I)
 
 REVIEW_FILTER_RECENT = 1  # the only sort that ends with an empty page, so it can enumerate everything
 PURCHASE_TYPE_ALL = 1
@@ -29,6 +31,22 @@ RELEASE_EVENT_TYPES = {12: "small_update", 13: "regular_update", 14: "major_upda
 NEWS_EVENT_TYPE = 28
 
 STEAMID64_BASE = 76561197960265728
+
+
+def parse_app_id(text: str) -> int | None:
+    """The app id in a Steam store or community link, or a bare number; None for anything else."""
+    text = text.strip()
+    if text.isdigit():
+        return int(text)
+    match = _APP_LINK.search(text)
+    return int(match.group(1)) if match else None
+
+
+def fetch_app_details(session: requests.Session, app_id: int) -> dict | None:
+    """The store's basic details (name, type such as "game" or "dlc"); None when the app has no store page."""
+    resp = request_with_retry(session, "GET", APP_DETAILS_URL, params={"appids": app_id, "filters": "basic"})
+    entry = (resp.json() or {}).get(str(app_id)) or {}
+    return entry.get("data") if entry.get("success") else None
 
 
 def fetch_reviews_page(
