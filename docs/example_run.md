@@ -1,6 +1,6 @@
 # Example run: Helldivers 2 update 7.2.2
 
-These are measured results from one complete, uncapped run on live Steam data. The labels and reasons come from a local AI model whose accuracy has **not been measured against human labels yet** (see [validation.md](validation.md)), so treat them as exploratory.
+These are measured results from one complete, uncapped run on live Steam data. The labels and reasons come from a local AI model. Its reading of each review's tone matched the reviewer's own thumbs up/down 96.3% of the time (see [Model check](#model-check)), but which update a piece of feedback is about has no such reference, so read the reasons as an automated summary.
 
 ## The run
 
@@ -40,6 +40,19 @@ Both sources were collected completely and both clear the 90% coverage the label
 
 **Overall label: Negative**, because both sources agree. As a separate measure that never decides the label, 883 of the 3,938 eligible reviews (22.4%) recommend the game on Steam.
 
+## Model check
+
+The model's overall sentiment for each analyzed review, compared with the reviewer's own Steam recommendation (the method is in [validation.md](validation.md)):
+
+| Model sentiment | Recommended | Not recommended |
+| --- | ---: | ---: |
+| Positive | 478 | 29 |
+| Negative | 87 | 2,537 |
+| Mixed | 94 | 78 |
+| Neutral or unclear | 205 | 135 |
+
+Positive and negative answers match the thumbs on 3,015 of 3,131 reviews (96.3%), Cohen's kappa 0.87. The 512 mixed, neutral or unclear answers have no thumbs counterpart and are not scored.
+
 ## Most mentioned reasons
 
 Distinct authors who mentioned each reason, as a share of all analyzed authors in that source. A reason is *recurring* when at least 5 authors and 5% of analyzed authors mention it.
@@ -54,7 +67,7 @@ Distinct authors who mentioned each reason, as a share of all analyzed authors i
 
 ## What to keep in mind
 
-- **Not validated yet.** A blind sample of 100 items from this run (51 reviews, 49 comments) is ready for human labeling. The measured agreement will be published in [validation.md](validation.md).
+- **The check covers tone, not topic.** The thumbs comparison shows the model reads sentiment well. Whether a complaint is about 7.2.2 or about the game in general has no reference on Steam, so the reasons rely on the quoted evidence, which links back to each review.
 - **Some reasons are misassigned.** For example, one comment filed under crashes ("reflections fix? fsr fix?") is about graphics fixes.
 - **A few non-English reviews get through.** Reviews use the language the reviewer picks on Steam, so a German review ("mods nicht verfügbar") was analyzed. The language check applies only to comments, which have no language tag.
 - **Failures are counted, not hidden.** 311 eligible items (6.8%) were not analyzed. In 308 a model answer failed validation, nearly always because its evidence was not an exact quote of the text, and 3 timed out. Coverage reports them.

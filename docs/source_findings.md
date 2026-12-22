@@ -73,7 +73,7 @@ Checked on **2026-11-03** with a run on 7.1.1 (window 2026-09-24 09:00 UTC to 20
   - Prompt v2 still marks some wishlist comments on the announcement thread ("Add more planet types", "Remove intrusive fog") as explicit update feedback, and occasionally links an observation to the wrong change. On a rerun of the 7.1.1 comments it labeled 60 of 116 as explicit update feedback and only 2 as about the game in general.
   - Prompt v3 (2026-11-08) turns the relevance definition into an ordered checklist (off-topic first, then "does the text itself mention the update", then "could a listed change have affected it", then general) and says a comment is not about the update just because of where it was posted. On the same 255 items, the comments whose observations count toward the update label fell from 63 to 56; jokes such as "i love bugs!" and fix requests for things not in the notes moved out. Reviews were stable (14 and 14). Some errors remain in both directions: a long wishlist and a few fix demands still count as update feedback, and a few general opinions are now marked off-topic. These are spot checks by reading the output, not a measured accuracy.
   - Synonym keys sometimes split ("eac" and "easy_anticheat"), so the alias list in `config/analysis.json` grows from real output.
-- Model accuracy has **not** been measured. Results from live runs are exploratory until a human-labeled sample has been compared with the model's output.
+- The model's sentiment reading is checked automatically against each reviewer's own thumbs up/down (`v_sentiment_check`, see [validation.md](validation.md)). Which update a piece of feedback is about has no such reference, so the relevance errors above are spot checks only.
 
 ## Throughput tuning
 
