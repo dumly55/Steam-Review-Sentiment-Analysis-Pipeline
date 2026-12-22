@@ -1,7 +1,9 @@
 table pbi_daily_feedback
+	lineageTag: 43c8a94b-59a7-4538-88d6-36be6b3a4429
 
 	measure Items = SUM ( pbi_daily_feedback[eligible_items] )
 		formatString: #,0
+		lineageTag: bfb89cf6-f85f-4e19-a7f0-0f88533189c8
 
 	measure 'Cumulative items' =
 			VAR lastDay = MAX ( pbi_daily_feedback[day_number] )
@@ -11,12 +13,15 @@ table pbi_daily_feedback
 			        CALCULATE ( [Items], pbi_daily_feedback[day_number] <= lastDay )
 			    )
 		formatString: #,0
+		lineageTag: 3fd2a2d8-0774-4611-9d84-3e6d773095ec
 
 	measure 'Positive text share' = DIVIDE ( SUM ( pbi_daily_feedback[text_positive] ), SUM ( pbi_daily_feedback[analyzed_items] ) )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0f8b5d15-4d8a-46b5-8655-43efdb07f1a7
 
 	measure 'Negative text share' = DIVIDE ( SUM ( pbi_daily_feedback[text_negative] ), SUM ( pbi_daily_feedback[analyzed_items] ) )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1794835d-db1b-452c-9ea1-424fdde4e3d2
 
 	measure 'Daily recommendation share' =
 			DIVIDE (
@@ -24,81 +29,95 @@ table pbi_daily_feedback
 			    SUM ( pbi_daily_feedback[recommended] ) + SUM ( pbi_daily_feedback[not_recommended] )
 			)
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e99c0402-7db4-4c48-97d2-630066665115
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 8f80dd96-aa71-4e3f-9018-09e39371445e
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column source_type
 		dataType: string
+		lineageTag: 8131530b-0e24-49ca-b27f-5706500cc416
 		summarizeBy: none
 		sourceColumn: source_type
 
 	column day_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 9e93a368-c4cf-433b-8337-3311cc98add5
 		summarizeBy: none
 		sourceColumn: day_number
 
 	column day_start_utc
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 59040600-02bc-4344-aae4-05d3cf6e4c50
 		summarizeBy: none
 		sourceColumn: day_start_utc
 
 	column eligible_items
 		dataType: int64
 		formatString: 0
+		lineageTag: e62782ea-bb8e-4ab3-b894-5994745c2543
 		summarizeBy: sum
 		sourceColumn: eligible_items
 
 	column analyzed_items
 		dataType: int64
 		formatString: 0
+		lineageTag: 8c7a5305-7af4-458b-a8dd-4dc239e71ca1
 		summarizeBy: sum
 		sourceColumn: analyzed_items
 
 	column failed_items
 		dataType: int64
 		formatString: 0
+		lineageTag: 70e77721-9a3d-4f4c-bc66-02837894819a
 		summarizeBy: sum
 		sourceColumn: failed_items
 
 	column text_positive
 		dataType: int64
 		formatString: 0
+		lineageTag: 48660121-ec2d-48f0-a746-4d160df0ca78
 		summarizeBy: sum
 		sourceColumn: text_positive
 
 	column text_negative
 		dataType: int64
 		formatString: 0
+		lineageTag: c3038424-dce2-48be-8289-3457ca3ca0e8
 		summarizeBy: sum
 		sourceColumn: text_negative
 
 	column text_mixed
 		dataType: int64
 		formatString: 0
+		lineageTag: 7cd292df-47a7-4498-9179-512b55e7748a
 		summarizeBy: sum
 		sourceColumn: text_mixed
 
 	column text_neutral_unclear
 		dataType: int64
 		formatString: 0
+		lineageTag: 8efacfb0-9f22-4ed7-bce6-bfb5d49298a9
 		summarizeBy: sum
 		sourceColumn: text_neutral_unclear
 
 	column recommended
 		dataType: int64
 		formatString: 0
+		lineageTag: ffa8adcf-e617-4b6d-934b-4968b218804b
 		summarizeBy: sum
 		sourceColumn: recommended
 
 	column not_recommended
 		dataType: int64
 		formatString: 0
+		lineageTag: 73544d97-acb9-4429-93ec-aff8ed300cd2
 		summarizeBy: sum
 		sourceColumn: not_recommended
 
@@ -112,3 +131,4 @@ table pbi_daily_feedback
 				    View
 
 	annotation PBI_ResultType = Table
+

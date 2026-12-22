@@ -1,0 +1,1248 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "pbi_updates.game": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "game"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Game": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Update": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.window_start_utc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "window_start_utc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Released (UTC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Starts (UTC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.window_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "window_status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Window": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Status": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.overall_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "overall_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Overall": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.basis": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "basis"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Basis": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.reviews_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "reviews_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Steam reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.comments_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "comments_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Comments": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.as_of_utc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "as_of_utc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Data as of (UTC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.run_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "run_status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Run": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.capped_sample": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "capped_sample"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Capped sample": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.caveats": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "caveats"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Caveats": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_updates.window_end_utc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_updates",
+			          "ConceptualProperty": "window_end_utc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ends (UTC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.eligible_items": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "Eligible items"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eligible": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.analysis_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "Analysis coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.collection_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "collection_status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Collection": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.capped": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "capped"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Capped": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.insufficient_reason": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "insufficient_reason"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Why insufficient": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.collected": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "collected"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Collected": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.excluded_outside_window": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "excluded_outside_window"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outside window": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.excluded_edited_after_window": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "excluded_edited_after_window"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Edited late": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.excluded_non_english": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "excluded_non_english"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Non-English": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.excluded_empty_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "excluded_empty_text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Empty": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.eligible": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "eligible"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eligible": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.analyzed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "analyzed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Analyzed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.failed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "failed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Failed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.pending": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "pending"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Pending": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Coverage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_source_results.unknown_author_items": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_source_results",
+			          "ConceptualProperty": "unknown_author_items"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unknown authors": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_sources.source_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_sources",
+			          "ConceptualProperty": "source_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.feature_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "feature_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reason": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Topic": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.praise_authors": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "Praise authors"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Praise": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.criticism_authors": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "Criticism authors"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Criticism": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.divided_authors": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "Divided authors"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Divided": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.share_with_denominator": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "Share with denominator"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Share of analyzed authors": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.support": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "support"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Support": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.change_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "change_text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Patch change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.positive_example": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "positive_example"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Praise example": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.negative_example": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "negative_example"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Criticism example": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.tier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "tier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_features.mention_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_features",
+			          "ConceptualProperty": "Mention share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_patch_changes.change_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_patch_changes",
+			          "ConceptualProperty": "change_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "#": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_patch_changes.section": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_patch_changes",
+			          "ConceptualProperty": "section"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Section": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_patch_changes.text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_patch_changes",
+			          "ConceptualProperty": "text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_daily_feedback.day_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_daily_feedback",
+			          "ConceptualProperty": "day_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Day since release": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_daily_feedback.items": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_daily_feedback",
+			          "ConceptualProperty": "Items"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Items": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_daily_feedback.positive_text_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_daily_feedback",
+			          "ConceptualProperty": "Positive text share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Positive": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_daily_feedback.negative_text_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_daily_feedback",
+			          "ConceptualProperty": "Negative text share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Negative": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_daily_feedback.cumulative_items": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_daily_feedback",
+			          "ConceptualProperty": "Cumulative items"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Items": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.sentiment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "sentiment"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sentiment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.tier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "tier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.feature_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "feature_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Feature": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.evidence": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "evidence"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quote": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.change_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "change_text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Patch change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.author_known": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "author_known"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Author known": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.created_at_utc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "created_at_utc"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Posted (UTC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pbi_evidence.permalink": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pbi_evidence",
+			          "ConceptualProperty": "permalink"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Link": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

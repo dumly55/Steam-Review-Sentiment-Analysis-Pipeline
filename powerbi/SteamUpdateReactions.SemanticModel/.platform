@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SteamUpdateReactions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8b1a5cf3-53a5-4490-b107-3588d75746ac"
+  }
+}

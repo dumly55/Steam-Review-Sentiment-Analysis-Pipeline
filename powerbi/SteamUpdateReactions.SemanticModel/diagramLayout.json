@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 715.828834749633
+          },
+          "nodeIndex": "pbi_daily_feedback",
+          "nodeLineageTag": "43c8a94b-59a7-4538-88d6-36be6b3a4429",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 691.407355819847,
+            "y": 657.36498971792071
+          },
+          "nodeIndex": "pbi_evidence",
+          "nodeLineageTag": "4642ceb1-b92f-41cb-8e16-a859a7788f86",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 453.64997807979461,
+            "y": -50
+          },
+          "nodeIndex": "pbi_features",
+          "nodeLineageTag": "d18eea3f-6e97-4b27-b792-cd2dae35b666",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 911.07791698155529,
+            "y": 404.07688326777844
+          },
+          "nodeIndex": "pbi_patch_changes",
+          "nodeLineageTag": "75259ef3-4ae9-494c-a7af-469802307104",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 91.568460923841315,
+            "y": 235.54569849737209
+          },
+          "nodeIndex": "pbi_source_results",
+          "nodeLineageTag": "c99ea987-652a-403d-ac2c-116642926419",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.04967893399066,
+            "y": 588.43434487151342
+          },
+          "nodeIndex": "pbi_sources",
+          "nodeLineageTag": "a16026e5-7ef8-451a-a9a5-768d5dad2c5f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 621.1963327943979,
+            "y": 303.68303586900021
+          },
+          "nodeIndex": "pbi_updates",
+          "nodeLineageTag": "43af017b-37aa-41ee-b8b4-d3784a722cc0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

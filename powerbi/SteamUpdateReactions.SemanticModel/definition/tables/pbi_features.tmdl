@@ -1,19 +1,25 @@
 table pbi_features
+	lineageTag: d18eea3f-6e97-4b27-b792-cd2dae35b666
 
 	measure 'Feature authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[authors] ) )
 		formatString: #,0
+		lineageTag: 888d21cc-d6cd-467a-b2b9-8ff29df062c8
 
 	measure 'Praise authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[positive_authors] ) )
 		formatString: #,0
+		lineageTag: 133244c4-fffb-464d-9653-4d5b7085e745
 
 	measure 'Criticism authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[negative_authors] ) )
 		formatString: #,0
+		lineageTag: 2132395e-7957-4f06-9680-41e594dea8be
 
 	measure 'Divided authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[mixed_authors] ) )
 		formatString: #,0
+		lineageTag: 5bd3909c-83d2-4506-94a9-58bcb28e9c63
 
 	measure 'Mention share' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[share] ) )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fdb567c6-f2ce-4df2-bf8d-1720bab7a8dd
 
 	measure 'Share with denominator' =
 			IF (
@@ -22,138 +28,163 @@ table pbi_features
 			        & FORMAT ( SUM ( pbi_features[analyzed_authors] ), "0" ) & " analyzed authors ("
 			        & FORMAT ( SUM ( pbi_features[share] ), "0%" ) & ")"
 			)
+		lineageTag: 3102b3ce-7ba9-4a77-8a18-a77e7c200171
 
 	column run_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 96e06c49-6d32-4134-bf00-69d19e01c381
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 1149c055-9c8a-4493-8ad3-995c6dc1e478
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column source_type
 		dataType: string
+		lineageTag: 64210ce8-cde0-4c11-9b0e-d041f68b4425
 		summarizeBy: none
 		sourceColumn: source_type
 
 	column tier
 		dataType: string
+		lineageTag: 4415170b-bfdc-4d95-9040-d09f0ac4a35c
 		summarizeBy: none
 		sourceColumn: tier
 
 	column feature_key
 		dataType: string
+		lineageTag: eeef4aa0-25f8-455b-9711-621b72aad04f
 		summarizeBy: none
 		sourceColumn: feature_key
 
 	column category
 		dataType: string
+		lineageTag: f154d841-2f5e-437b-b5fa-9ecadd2b2e93
 		summarizeBy: none
 		sourceColumn: category
 
 	column change_id
 		dataType: string
+		lineageTag: c2b1e193-638b-46af-b3e6-bc6902381d0f
 		summarizeBy: none
 		sourceColumn: change_id
 
 	column authors
 		dataType: int64
 		formatString: 0
+		lineageTag: c4978794-47d6-43fa-8034-61660eb4d3cb
 		summarizeBy: none
 		sourceColumn: authors
 
 	column analyzed_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 7aa02cc2-11d7-418c-ab1f-503909249b62
 		summarizeBy: none
 		sourceColumn: analyzed_authors
 
 	column share
 		dataType: double
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e2d40795-0fff-492a-a1c9-a8142a7215de
 		summarizeBy: none
 		sourceColumn: share
 
 	column positive_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 125ef8f2-c062-49f6-9d04-0fcad7461ca0
 		summarizeBy: none
 		sourceColumn: positive_authors
 
 	column negative_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: e6267a4b-456b-4147-b777-8b596171edb0
 		summarizeBy: none
 		sourceColumn: negative_authors
 
 	column mixed_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 88caa72b-aae0-46ee-9ef1-ff8c8b83fb4a
 		summarizeBy: none
 		sourceColumn: mixed_authors
 
 	column neutral_unclear_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 88e53262-5895-40ca-8ca7-8a5d4d317ec6
 		summarizeBy: none
 		sourceColumn: neutral_unclear_authors
 
 	column observations
 		dataType: int64
 		formatString: 0
+		lineageTag: 21a8b494-c08d-4d92-b9a0-76827be3bd31
 		summarizeBy: sum
 		sourceColumn: observations
 
 	column unknown_author_observations
 		dataType: int64
 		formatString: 0
+		lineageTag: 3f4f731b-8397-447b-947d-b0c7cf61e447
 		summarizeBy: sum
 		sourceColumn: unknown_author_observations
 
 	column support
 		dataType: string
+		lineageTag: c1b8d37f-1460-4a0a-b635-7069ce08ea16
 		summarizeBy: none
 		sourceColumn: support
 
 	column positive_example
 		dataType: string
+		lineageTag: 2856fbf7-7af3-458e-bf18-568205ea8f85
 		summarizeBy: none
 		sourceColumn: positive_example
 
 	column positive_example_link
 		dataType: string
+		lineageTag: 2a35510a-82c1-4313-9c3f-71f0f1b84874
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: positive_example_link
 
 	column negative_example
 		dataType: string
+		lineageTag: e83c9981-db26-445b-b43a-878d9df4d02c
 		summarizeBy: none
 		sourceColumn: negative_example
 
 	column negative_example_link
 		dataType: string
+		lineageTag: 50edbaa0-a9db-4299-a073-a249aa5280ba
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: negative_example_link
 
 	column any_example
 		dataType: string
+		lineageTag: 80871b26-d358-4de4-88d7-0ff9f7a32f6f
 		summarizeBy: none
 		sourceColumn: any_example
 
 	column any_example_link
 		dataType: string
+		lineageTag: 3551b1fd-9ba5-4219-8bb8-479adef77d2f
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: any_example_link
 
 	column change_text
 		dataType: string
+		lineageTag: 52b42636-458f-4431-bf1e-9f108e970120
 		summarizeBy: none
 		sourceColumn: change_text
 
@@ -169,3 +200,4 @@ table pbi_features
 				    Result
 
 	annotation PBI_ResultType = Table
+

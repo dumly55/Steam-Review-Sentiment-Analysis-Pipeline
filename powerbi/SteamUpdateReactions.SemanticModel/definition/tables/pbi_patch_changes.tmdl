@@ -1,29 +1,35 @@
 table pbi_patch_changes
+	lineageTag: 75259ef3-4ae9-494c-a7af-469802307104
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: e95d8bde-2bd2-426c-83a8-ec2db4b7c87f
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column change_id
 		dataType: string
+		lineageTag: f7c4a960-9f7e-4268-82b8-1202d0c41bb0
 		summarizeBy: none
 		sourceColumn: change_id
 
 	column change_number
 		dataType: int64
 		formatString: 0
+		lineageTag: b35deef9-7c3e-40f5-bd9a-c6189ee5e0f7
 		summarizeBy: none
 		sourceColumn: change_number
 
 	column section
 		dataType: string
+		lineageTag: 622292ef-fd87-429a-8f07-d95a860ffe0b
 		summarizeBy: none
 		sourceColumn: section
 
 	column text
 		dataType: string
+		lineageTag: 7ee22fdb-af73-483e-bdb1-2d5b0ae8414e
 		summarizeBy: none
 		sourceColumn: text
 
@@ -37,3 +43,4 @@ table pbi_patch_changes
 				    View
 
 	annotation PBI_ResultType = Table
+

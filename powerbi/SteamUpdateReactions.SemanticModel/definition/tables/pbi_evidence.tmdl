@@ -1,84 +1,101 @@
 table pbi_evidence
+	lineageTag: 4642ceb1-b92f-41cb-8e16-a859a7788f86
 
 	measure Quotes = COUNTROWS ( pbi_evidence )
 		formatString: #,0
+		lineageTag: 32f60c15-7f4e-4e9c-adc0-397f1f51dfac
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 51b26463-1d4d-4d1f-9355-9fa74f5285bb
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column source_type
 		dataType: string
+		lineageTag: 70ef4304-9846-43f3-9a87-c2c8a7785be7
 		summarizeBy: none
 		sourceColumn: source_type
 
 	column source_item_id
 		dataType: string
+		lineageTag: cb7a8d11-ba74-4247-a60c-062b953c0372
 		summarizeBy: none
 		sourceColumn: source_item_id
 
 	column position
 		dataType: int64
 		formatString: 0
+		lineageTag: 51d07055-c4f2-4bfd-8bef-25904972f65a
 		summarizeBy: none
 		sourceColumn: position
 
 	column feature_key
 		dataType: string
+		lineageTag: 663b0c53-6f0b-49f8-b34f-32b98efbf527
 		summarizeBy: none
 		sourceColumn: feature_key
 
 	column category
 		dataType: string
+		lineageTag: 2e96a0b9-a47e-44b4-9df6-23e085ed62fe
 		summarizeBy: none
 		sourceColumn: category
 
 	column sentiment
 		dataType: string
+		lineageTag: 4e1eac8c-7beb-4859-a440-311eff870e65
 		summarizeBy: none
 		sourceColumn: sentiment
 
 	column relevance
 		dataType: string
+		lineageTag: 0a0f1f07-64ef-421d-9685-5f2042141a61
 		summarizeBy: none
 		sourceColumn: relevance
 
 	column tier
 		dataType: string
+		lineageTag: cf7b9d5d-0a39-4caa-9f2e-3fc0d54ee012
 		summarizeBy: none
 		sourceColumn: tier
 
 	column change_id
 		dataType: string
+		lineageTag: 4aeabaa6-04df-478c-878f-d588982b0876
 		summarizeBy: none
 		sourceColumn: change_id
 
 	column change_text
 		dataType: string
+		lineageTag: 85bf7927-7e96-40bc-80a0-0f74d6bc5747
 		summarizeBy: none
 		sourceColumn: change_text
 
 	column evidence
 		dataType: string
+		lineageTag: 80efcb56-a091-418c-9568-5c10854a3788
 		summarizeBy: none
 		sourceColumn: evidence
 
 	column permalink
 		dataType: string
+		lineageTag: e7d0d7d5-c783-41ce-99a4-2271da680a80
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: permalink
 
 	column author_known
 		dataType: boolean
+		lineageTag: dc28c952-0132-46f6-aa25-34ea289ba350
 		summarizeBy: none
 		sourceColumn: author_known
 
 	column created_at_utc
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: c189406c-baca-4420-92bf-bb24ef852975
 		summarizeBy: none
 		sourceColumn: created_at_utc
 
@@ -94,3 +111,4 @@ table pbi_evidence
 				    Result
 
 	annotation PBI_ResultType = Table
+

@@ -1,31 +1,41 @@
 table pbi_source_results
+	lineageTag: c99ea987-652a-403d-ac2c-116642926419
 
 	measure 'Eligible items' = SUM ( pbi_source_results[eligible] )
 		formatString: #,0
+		lineageTag: 9e600e11-70ba-4776-9001-262ede21d7bb
 
 	measure 'Analyzed items' = SUM ( pbi_source_results[analyzed] )
 		formatString: #,0
+		lineageTag: c486890c-15e7-4a97-8b9b-96f8c2bb868d
 
 	measure 'Failed items' = SUM ( pbi_source_results[failed] )
 		formatString: #,0
+		lineageTag: 13214c7b-2cde-4ad9-ba25-6d0909ca6d54
 
 	measure 'Excluded items' = SUM ( pbi_source_results[excluded] )
 		formatString: #,0
+		lineageTag: fc2847ca-1979-4790-b163-509613e1f55e
 
 	measure 'Analysis coverage' = DIVIDE ( [Analyzed items], [Eligible items] )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3f1e0f06-b52d-43de-911a-c4dd8ca0c0dd
 
 	measure 'Cache hit rate' = DIVIDE ( SUM ( pbi_source_results[cache_hits] ), [Eligible items] )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 23d60ded-449d-4721-ae60-379bcc37bf0a
 
 	measure 'Steam recommendation share' = DIVIDE ( SUM ( pbi_source_results[recommended] ), SUM ( pbi_source_results[with_recommendation] ) )
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 34984fb9-a365-4dda-a7c4-c612acf2983e
 
 	measure 'Analyzed authors' = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[analyzed_authors] ) )
 		formatString: #,0
+		lineageTag: bac08158-3e7a-4042-90e3-1619a9adef0b
 
 	measure 'Qualifying authors' = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[qualifying_update_authors] ) )
 		formatString: #,0
+		lineageTag: aad80de7-4c11-45aa-8645-a96d3758803c
 
 	measure 'Positive authors %' =
 			IF (
@@ -33,6 +43,7 @@ table pbi_source_results
 			    DIVIDE ( SUM ( pbi_source_results[positive_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
 			)
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ca363339-6249-414b-99c4-240610db6878
 
 	measure 'Negative authors %' =
 			IF (
@@ -40,6 +51,7 @@ table pbi_source_results
 			    DIVIDE ( SUM ( pbi_source_results[negative_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
 			)
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 18c3b5cb-ca7f-4b8b-a428-ed00ef7c416a
 
 	measure 'Mixed authors %' =
 			IF (
@@ -47,8 +59,10 @@ table pbi_source_results
 			    DIVIDE ( SUM ( pbi_source_results[mixed_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
 			)
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d4a79127-c34c-41af-a8e7-178b39a63c3c
 
 	measure 'Source label' = SELECTEDVALUE ( pbi_source_results[label], "Select one update and source" )
+		lineageTag: 1e4bd204-2dcf-4404-b63d-7541af5ecec0
 
 	measure 'Source label color' =
 			SWITCH (
@@ -58,213 +72,250 @@ table pbi_source_results
 			    "Mixed", "#00A888",
 			    "#8B93A7"
 			)
+		lineageTag: 16b8c2d6-5fb0-4f7b-b8a6-9660f7e38801
 
 	column run_id
 		dataType: int64
 		formatString: 0
+		lineageTag: af082363-edb4-423b-9cbc-143d606cb6dd
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 667ba4c7-357b-4e8e-9d39-b6b56307be81
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column source_type
 		dataType: string
+		lineageTag: 9eddc840-2d8e-4bdc-91db-3875362399cd
 		summarizeBy: none
 		sourceColumn: source_type
 
 	column label
 		dataType: string
+		lineageTag: 33bb55c4-cdef-4c93-ade2-0c840fb830c4
 		summarizeBy: none
 		sourceColumn: label
 
 	column insufficient_reason
 		dataType: string
+		lineageTag: d9808ca0-70ef-4a9d-ba7c-bc40c1f78bda
 		summarizeBy: none
 		sourceColumn: insufficient_reason
 
 	column collection_status
 		dataType: string
+		lineageTag: 25f6651a-c9b2-4ffd-9bb5-0986f4ac3238
 		summarizeBy: none
 		sourceColumn: collection_status
 
 	column capped
 		dataType: boolean
+		lineageTag: b48174ef-2238-4b8b-9c30-e2d78ab47cbd
 		summarizeBy: none
 		sourceColumn: capped
 
 	column channels
 		dataType: int64
 		formatString: 0
+		lineageTag: 3e42510f-6918-4f0d-b302-c59faa81994a
 		summarizeBy: sum
 		sourceColumn: channels
 
 	column reported_total
 		dataType: int64
 		formatString: 0
+		lineageTag: 02bddbe1-d344-4c11-a25a-8c1d589327b5
 		summarizeBy: sum
 		sourceColumn: reported_total
 
 	column collection_detail
 		dataType: string
+		lineageTag: 2432de4f-da8f-4623-840b-ff98857fe54c
 		summarizeBy: none
 		sourceColumn: collection_detail
 
 	column collected
 		dataType: int64
 		formatString: 0
+		lineageTag: 4b96eecc-c454-45f7-b8bd-90be5a0ad07f
 		summarizeBy: sum
 		sourceColumn: collected
 
 	column excluded
 		dataType: int64
 		formatString: 0
+		lineageTag: 044b2149-30ef-43b9-8132-6a1eb928f847
 		summarizeBy: sum
 		sourceColumn: excluded
 
 	column excluded_outside_window
 		dataType: int64
 		formatString: 0
+		lineageTag: 372d4639-9f99-4267-b112-1b50ceca26dc
 		summarizeBy: sum
 		sourceColumn: excluded_outside_window
 
 	column excluded_edited_after_window
 		dataType: int64
 		formatString: 0
+		lineageTag: 2a195cd1-bb3a-4bbb-9779-b0c40bb97404
 		summarizeBy: sum
 		sourceColumn: excluded_edited_after_window
 
 	column excluded_non_english
 		dataType: int64
 		formatString: 0
+		lineageTag: 132474e7-3e08-4f20-a0fe-64bf780e294e
 		summarizeBy: sum
 		sourceColumn: excluded_non_english
 
 	column excluded_empty_text
 		dataType: int64
 		formatString: 0
+		lineageTag: 29ac0eb9-7421-4f94-8703-7ac4b26decf8
 		summarizeBy: sum
 		sourceColumn: excluded_empty_text
 
 	column eligible
 		dataType: int64
 		formatString: 0
+		lineageTag: 09026a2e-0759-49f4-aa89-642ceddd762e
 		summarizeBy: sum
 		sourceColumn: eligible
 
 	column eligible_uncertain_language
 		dataType: int64
 		formatString: 0
+		lineageTag: 5a2d4668-faee-45ed-891e-5b8091b41adf
 		summarizeBy: sum
 		sourceColumn: eligible_uncertain_language
 
 	column analyzed
 		dataType: int64
 		formatString: 0
+		lineageTag: a34dbf9e-0240-4e8e-a667-64f80d076963
 		summarizeBy: sum
 		sourceColumn: analyzed
 
 	column failed
 		dataType: int64
 		formatString: 0
+		lineageTag: 694a61d2-af6b-4497-8256-1d46d03bfe24
 		summarizeBy: sum
 		sourceColumn: failed
 
 	column pending
 		dataType: int64
 		formatString: 0
+		lineageTag: c6351d7f-aaf3-4e5f-9ee1-8034cfa503bc
 		summarizeBy: sum
 		sourceColumn: pending
 
 	column cache_hits
 		dataType: int64
 		formatString: 0
+		lineageTag: 354120f7-59c0-4f4e-acf3-0cc33380f386
 		summarizeBy: sum
 		sourceColumn: cache_hits
 
 	column coverage
 		dataType: double
 		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d9dda45d-753b-4cbc-8adf-fb12add17ef1
 		summarizeBy: none
 		sourceColumn: coverage
 
 	column analyzed_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: bc6faf4b-2bc3-4cbb-a197-cd6014e4ece9
 		summarizeBy: none
 		sourceColumn: analyzed_authors
 
 	column unknown_author_items
 		dataType: int64
 		formatString: 0
+		lineageTag: 8a078ac9-6f20-47c6-bc5f-e0199b0747a1
 		summarizeBy: sum
 		sourceColumn: unknown_author_items
 
 	column qualifying_update_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: c2d4b97b-5a62-45bb-9c8b-51ee8b470851
 		summarizeBy: none
 		sourceColumn: qualifying_update_authors
 
 	column positive_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 3fb3719b-3b2f-47b6-bafb-1b40b6ffd2ce
 		summarizeBy: none
 		sourceColumn: positive_authors
 
 	column negative_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: 1a54d849-415e-4ff1-abd2-d8d45be1b97c
 		summarizeBy: none
 		sourceColumn: negative_authors
 
 	column mixed_authors
 		dataType: int64
 		formatString: 0
+		lineageTag: d43fd522-709e-4953-8124-692db8dbf987
 		summarizeBy: none
 		sourceColumn: mixed_authors
 
 	column recommended
 		dataType: int64
 		formatString: 0
+		lineageTag: 700a9a75-46cc-4012-90ae-6c6aa6907857
 		summarizeBy: sum
 		sourceColumn: recommended
 
 	column with_recommendation
 		dataType: int64
 		formatString: 0
+		lineageTag: fb2ce164-7f9d-4632-a265-69f062423e74
 		summarizeBy: sum
 		sourceColumn: with_recommendation
 
 	column recommendation_share
 		dataType: double
+		lineageTag: 7493f33d-066d-4334-8d3c-c7cbda1d68af
 		summarizeBy: none
 		sourceColumn: recommendation_share
 
 	column text_positive
 		dataType: int64
 		formatString: 0
+		lineageTag: 2164b137-df57-4a57-92f5-4ee6bc109f84
 		summarizeBy: sum
 		sourceColumn: text_positive
 
 	column text_negative
 		dataType: int64
 		formatString: 0
+		lineageTag: 099cd9eb-faab-42cd-9657-bc24951fb9c1
 		summarizeBy: sum
 		sourceColumn: text_negative
 
 	column text_mixed
 		dataType: int64
 		formatString: 0
+		lineageTag: 7bc74b97-d8cf-48a4-ba89-5fa99aa96085
 		summarizeBy: sum
 		sourceColumn: text_mixed
 
 	column text_neutral_unclear
 		dataType: int64
 		formatString: 0
+		lineageTag: 648ff872-b62c-4cdd-aeec-f8881f4d88e9
 		summarizeBy: sum
 		sourceColumn: text_neutral_unclear
 
@@ -280,3 +331,4 @@ table pbi_source_results
 				    Result
 
 	annotation PBI_ResultType = Table
+

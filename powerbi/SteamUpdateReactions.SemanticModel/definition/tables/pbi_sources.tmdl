@@ -1,20 +1,24 @@
 table pbi_sources
+	lineageTag: a16026e5-7ef8-451a-a9a5-768d5dad2c5f
 
 	column source_type
 		dataType: string
+		lineageTag: 4764390a-b647-4e27-8dc7-3bbab3835a78
 		summarizeBy: none
 		sourceColumn: source_type
 
 	column source_name
 		dataType: string
+		lineageTag: 2a47b015-f7dc-4166-9b7e-c4403b26f4f7
 		summarizeBy: none
 		sourceColumn: source_name
 		sortByColumn: sort_order
 
 	column sort_order
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: e72e1c87-529d-460c-9175-fe4c455bf2f9
 		summarizeBy: none
 		sourceColumn: sort_order
 
@@ -28,3 +32,4 @@ table pbi_sources
 				    View
 
 	annotation PBI_ResultType = Table
+

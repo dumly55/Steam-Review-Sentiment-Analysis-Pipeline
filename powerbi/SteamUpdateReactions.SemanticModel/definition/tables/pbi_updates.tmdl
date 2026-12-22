@@ -1,11 +1,15 @@
 table pbi_updates
+	lineageTag: 43af017b-37aa-41ee-b8b4-d3784a722cc0
 
 	measure Updates = COUNTROWS ( pbi_updates )
 		formatString: #,0
+		lineageTag: 7bf1862b-c9eb-4ea2-b581-83fa61b9daa6
 
 	measure 'Selected update' = SELECTEDVALUE ( pbi_updates[title], "Select one update" )
+		lineageTag: 2d705e85-08b4-45d5-9334-cf2b786da8d1
 
 	measure 'Overall label' = SELECTEDVALUE ( pbi_updates[overall_label], "Select one update" )
+		lineageTag: 3c6d7dbc-33f8-4224-acef-2e7000e6932e
 
 	measure 'Overall label color' =
 			SWITCH (
@@ -15,6 +19,7 @@ table pbi_updates
 			    "Mixed", "#00A888",
 			    "#8B93A7"
 			)
+		lineageTag: 8f7a31aa-c90c-41f1-8279-189792db559b
 
 	measure 'Reviews label color' =
 			SWITCH (
@@ -24,6 +29,7 @@ table pbi_updates
 			    "Mixed", "#00A888",
 			    "#8B93A7"
 			)
+		lineageTag: ac667a84-10c0-4b8d-974e-ef2d495ef971
 
 	measure 'Comments label color' =
 			SWITCH (
@@ -33,6 +39,7 @@ table pbi_updates
 			    "Mixed", "#00A888",
 			    "#8B93A7"
 			)
+		lineageTag: f0f87c7d-068b-45dc-b277-f563609ad445
 
 	measure 'Data notice' =
 			IF (
@@ -40,101 +47,121 @@ table pbi_updates
 			    "Includes invented demo data",
 			    "Live Steam data"
 			)
+		lineageTag: c19f3cca-257f-48aa-b1ac-accb8ce76db8
 
 	measure 'Data notice color' = IF ( "Synthetic demo" IN VALUES ( pbi_updates[data_kind] ), "#FBB315", "#8B93A7" )
+		lineageTag: bb0ce4c4-4d0d-4055-b4a9-7ff9cdd0169f
 
 	column update_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 01010fa5-65e6-45aa-a109-645ff7a67854
 		summarizeBy: none
 		sourceColumn: update_id
 
 	column run_id
 		dataType: int64
 		formatString: 0
+		lineageTag: 3027bb69-c472-44a2-bb01-88e5f692dcb8
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column game
 		dataType: string
+		lineageTag: 25097e55-a2b3-4d87-85a8-797258e6ee9c
 		summarizeBy: none
 		sourceColumn: game
 
 	column data_kind
 		dataType: string
+		lineageTag: 9f0d9682-e171-4720-b40f-98b0a60a959e
 		summarizeBy: none
 		sourceColumn: data_kind
 
 	column title
 		dataType: string
+		lineageTag: 28a901b1-b96d-423f-b495-420f89e087bc
 		summarizeBy: none
 		sourceColumn: title
 
 	column version
 		dataType: string
+		lineageTag: 1912d6c9-2987-433a-b194-ed60173b693e
 		summarizeBy: none
 		sourceColumn: version
 
 	column release_type
 		dataType: string
+		lineageTag: 8e49a4f2-b182-49d2-8ff7-5a7030a43ca0
 		summarizeBy: none
 		sourceColumn: release_type
 
 	column window_start_utc
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 3ebf08dd-84c1-48ac-aa52-9b8e34613122
 		summarizeBy: none
 		sourceColumn: window_start_utc
 
 	column window_end_utc
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 8b90e39a-a33f-46e8-97c6-4ba2c0d97b95
 		summarizeBy: none
 		sourceColumn: window_end_utc
 
 	column window_status
 		dataType: string
+		lineageTag: d76ecba2-18a7-4236-8cc6-c4307c6e49f2
 		summarizeBy: none
 		sourceColumn: window_status
 
 	column as_of_utc
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 1face7f5-2637-4758-9992-e113c63950a7
 		summarizeBy: none
 		sourceColumn: as_of_utc
 
 	column run_status
 		dataType: string
+		lineageTag: 2401aa57-82e9-46b5-a224-e54e2e78d153
 		summarizeBy: none
 		sourceColumn: run_status
 
 	column capped_sample
 		dataType: boolean
+		lineageTag: 93001b55-db6c-47e4-a402-4ffe1c9eccc2
 		summarizeBy: none
 		sourceColumn: capped_sample
 
 	column overall_label
 		dataType: string
+		lineageTag: 124494aa-4a67-405f-862c-0171af579def
 		summarizeBy: none
 		sourceColumn: overall_label
 
 	column basis
 		dataType: string
+		lineageTag: 7f802b21-eb80-424f-b2cb-35c87cfc768b
 		summarizeBy: none
 		sourceColumn: basis
 
 	column reviews_label
 		dataType: string
+		lineageTag: d412df22-03bd-44ca-92e6-4f33eaf44a51
 		summarizeBy: none
 		sourceColumn: reviews_label
 
 	column comments_label
 		dataType: string
+		lineageTag: 9949b684-5eed-4a70-8454-defe49fc409f
 		summarizeBy: none
 		sourceColumn: comments_label
 
 	column caveats
 		dataType: string
+		lineageTag: 8473dffe-5448-447d-9702-f405cdc29b95
 		summarizeBy: none
 		sourceColumn: caveats
 
@@ -150,3 +177,4 @@ table pbi_updates
 				    Result
 
 	annotation PBI_ResultType = Table
+

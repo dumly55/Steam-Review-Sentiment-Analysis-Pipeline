@@ -1,5 +1,10 @@
 expression PgServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cb29ea18-dc1e-46a1-9574-2181239891eb
+
 	annotation PBI_ResultType = Text
 
 expression PgDatabase = "steam_analyzer" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e0b67a79-fc50-47a4-8c9e-46aba0bbb0a2
+
 	annotation PBI_ResultType = Text
+
