@@ -6,7 +6,7 @@
 
 ## What it does
 
-Pick one or more Steam game updates (default game: Helldivers 2, app ID 553850). For each update, the pipeline:
+Pick a game and one or more of its updates. The default game is Helldivers 2 (app ID 553850); paste any Steam store link in the control panel to add another game and load its update history. For each update, the pipeline:
 
 1. **Extracts**: collects Steam reviews and update-page comments posted while that update was the current one, up to the next release.
 2. **Transforms**: uses a local LLM (Ollama) to pull out which features players praised or criticized, with exact quoted evidence.
@@ -91,6 +91,8 @@ python -m steam_analyzer label-score <labels csv>    # compare the human labels 
 pytest                               # database tests use synthetic data and clean up after themselves
 streamlit run steam_analyzer/app.py  # control panel
 ```
+
+The commands work on the game set by `STEAM_APP_ID` in `.env`. The control panel can switch games: pick one in the sidebar, or paste a store link such as `https://store.steampowered.com/app/892970/Valheim/` under **Add another game**. DLC, soundtracks and other non-game store pages are refused because they have no updates of their own.
 
 A full window is large: a typical Helldivers 2 update has 1,000–3,000 English reviews plus hundreds of comments, and `qwen3:8b` on an RTX 3080 takes roughly 1–3 seconds per item once loaded, so one update can take about an hour (less with the two-request Ollama settings in Setup). Run analysis in the control panel starts a background worker, and the run panel refreshes every few seconds with a progress table for each selected update: collection status, collected, excluded, eligible, cache hits, analyzed, failed and pending. The log is in `data/logs/run_<id>.log`.
 
@@ -249,6 +251,7 @@ Put it in your client's user-level config so the password stays out of the repo.
 - [X] SQL aggregation and reception labels, with a results preview and a synthetic demo
 - [X] Multi-update runs: progress by update and source, cancellation and resume from the control panel
 - [X] Power BI reporting views and a four-page report (TMDL data model)
+- [X] Any Steam game, added by pasting its store link
 - [X] Data quality checks and a blind labeling and scoring workflow
 - [ ] Human-labeled validation set and measured model accuracy
 
