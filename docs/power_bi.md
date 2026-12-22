@@ -2,14 +2,14 @@
 
 The report is a Power BI project in [`powerbi/`](../powerbi/): open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop. A project is plain text that works with git:
 
-- `SteamUpdateReactions.SemanticModel/` is the data model in TMDL: the seven tables, their relationships, column settings and 31 DAX measures (one file per table under `definition/tables/`).
+- `SteamUpdateReactions.SemanticModel/` is the data model in TMDL: the seven tables, their relationships, column settings and 34 DAX measures (one file per table under `definition/tables/`).
 - `SteamUpdateReactions.Report/` holds the four report pages, one JSON file per visual, and the colour theme.
 
 The model imports seven PostgreSQL views whose names start with `pbi_`. They are the stable contract between the pipeline and Power BI: the pipeline can change its tables, but these views keep their names, columns and grain. Power BI Desktop is free and runs on Windows. The report uses **Import** mode, which means it keeps a copy of the data and shows new results only after you click **Refresh**.
 
 ## Data model
 
-Each view shows only the **latest completed or partial run of each update**, so `update_id` on its own identifies an update and every relationship uses a single column. Timestamps are UTC.
+Each view shows only the **latest completed or partial run of each update**, so `update_id` on its own identifies an update and every relationship uses a single column. Timestamps are UTC. The model shows code values as readable text, for example `patch_related` as "Patch related".
 
 | Table | One row per | Role |
 | --- | --- | --- |
@@ -59,16 +59,16 @@ Power BI remembers the credentials, so later refreshes are one click.
 
 ## Pages
 
-Every page has a **Data notice** card at the top right. It says "Live Steam data", or warns when the synthetic demo game is in view.
+Every page has the same layout: the title and the page buttons at the top, one row of filters below them with a **Data** notice at its right end, then the visuals. The notice says "Live Steam data", or "Includes invented demo data" in amber when the synthetic demo game is in view.
 
 | Page | What it shows |
 | --- | --- |
-| Update overview | Data slicer (live or demo), totals for updates, eligible and analyzed items and coverage, and one row per update: window, as-of time, run status, capped sample, source labels and the overall label (coloured), with its caveats |
-| Update detail | Pick one update and one source. Overall and source labels (coloured), qualifying and analyzed authors, positive, negative and mixed shares of N, Steam's recommendation share, a bar chart and table of the patch-related reasons with their denominators and example quotes, other topics that don't decide the verdict, and the numbered patch-note changes |
-| Feedback timeline | Pick one update. Eligible items per day since release, positive and negative text share per day, cumulative items, and the window boundaries with a note on how days are counted |
-| Evidence and coverage | Slicers for update, source, sentiment, tier and feature (searchable). Every quoted piece of evidence with a link back to Steam, and a coverage table: collection status, cap, exclusions by reason, eligible, analyzed, failed and pending items, and unknown authors |
+| Overview | Game filter; totals for updates, eligible and analyzed items, coverage and evidence quotes; one row per update with its window and the overall and source labels as coloured chips; run status, as-of time, capped sample and caveats; eligible items per update by source |
+| Update detail | Pick one update and one source. Overall and source labels (coloured), N and analyzed authors, positive, negative and mixed shares of N, Steam's recommendation share, the patch-related reasons as a stacked bar chart and a table with their denominators and example quotes, other topics that don't decide the verdict, and the numbered patch-note changes |
+| Timeline | Pick one update. Eligible items per day since release by source, positive and negative text share per day, the window with a note on how days are counted, and cumulative items by source |
+| Evidence | Filters for update, source, sentiment, tier and feature (searchable). Every quoted piece of evidence with a link back to Steam, and a coverage table: collection status, cap, exclusions by reason, eligible, analyzed, failed and pending items, coverage and unknown authors |
 
-The colours come from a colour-blind-safe palette: Positive is blue (#0072B2), Negative is vermillion (#D55E00), Mixed is purple (#CC79A7), and Insufficient or uncertain is grey.
+The report uses a dark theme that matches the control panel. The label colours were checked for colour-blind separation on the dark background: Positive is blue (#338CED), Negative is orange (#E76624), Mixed is teal (#00A888), and Insufficient or uncertain is grey. The two sources have their own colours (Steam reviews violet, update-page comments amber), and no chart mixes source and label colours.
 
 ## Refresh after a run
 
@@ -83,6 +83,6 @@ The Run button only updates PostgreSQL. Power BI shows the new results after you
 
 ## How the project was checked
 
-- Every report file validates against the Microsoft JSON schema version it declares (report 3.2.0, page 2.1.0, visual container 2.8.0).
-- The model loads in the Tabular Object Model that ships with Power BI Desktop, with 7 tables, 9 relationships and 31 measures.
-- Power BI Desktop 2.161 opens the project and shows all four pages without visual errors, and all 31 measures evaluate without errors in its engine.
+- Every report file validates against the Microsoft JSON schema version it declares (report 3.2.0, page 2.1.0, visual container 2.8.0), and the theme validates against the report theme schema.
+- The model loads in the Tabular Object Model that ships with Power BI Desktop, with 7 tables, 9 relationships and 34 measures.
+- Power BI Desktop 2.161 refreshes the project from a local database and shows all four pages with live and demo data. All 34 measures evaluate without errors, and the item counts per update, quote counts and cumulative daily counts match the same SQL views.
