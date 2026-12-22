@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_06",
   "position": {
-    "x": 160,
-    "y": 140,
+    "x": 16,
+    "y": 148,
     "z": 5000,
-    "width": 155,
-    "height": 84,
+    "width": 200,
+    "height": 88,
     "tabOrder": 5000
   },
   "visual": {
@@ -20,33 +20,20 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "Source label"
+                  "Property": "Overall label"
                 }
               },
-              "queryRef": "pbi_source_results.Source label",
-              "nativeQueryRef": "Source label"
+              "queryRef": "pbi_updates.Overall label",
+              "nativeQueryRef": "Overall label"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
@@ -57,12 +44,19 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "pbi_source_results"
+                          "Entity": "pbi_updates"
                         }
                       },
-                      "Property": "Source label color"
+                      "Property": "Overall label color"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }
@@ -84,7 +78,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source label'"
+                  "Value": "'Overall label'"
                 }
               }
             }

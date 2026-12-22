@@ -2,65 +2,14 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_02",
   "position": {
-    "x": 830,
-    "y": 0,
+    "x": 784,
+    "y": 20,
     "z": 1000,
-    "width": 450,
-    "height": 56,
+    "width": 480,
+    "height": 40,
     "tabOrder": 1000
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "Data notice"
-                }
-              },
-              "queryRef": "pbi_updates.Data notice",
-              "nativeQueryRef": "Data notice"
-            }
-          ]
-        }
-      }
-    },
-    "objects": {
-      "labels": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    "visualType": "pageNavigator"
   }
 }

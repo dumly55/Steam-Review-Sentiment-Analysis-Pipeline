@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "overview_03",
   "position": {
-    "x": 0,
-    "y": 66,
+    "x": 16,
+    "y": 80,
     "z": 2000,
-    "width": 300,
-    "height": 64,
+    "width": 320,
+    "height": 60,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,12 @@
                       "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "data_kind"
+                  "Property": "game"
                 }
               },
-              "queryRef": "pbi_updates.data_kind",
-              "nativeQueryRef": "data_kind"
+              "queryRef": "pbi_updates.game",
+              "nativeQueryRef": "game",
+              "displayName": "Game"
             }
           ]
         }
@@ -41,41 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Data'"
                 }
               }
             }

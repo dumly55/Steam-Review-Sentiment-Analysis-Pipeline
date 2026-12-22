@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_05",
   "position": {
-    "x": 0,
-    "y": 140,
+    "x": 904,
+    "y": 80,
     "z": 4000,
-    "width": 155,
-    "height": 84,
+    "width": 360,
+    "height": 60,
     "tabOrder": 4000
   },
   "visual": {
@@ -23,33 +23,34 @@
                       "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "Overall label"
+                  "Property": "Data notice"
                 }
               },
-              "queryRef": "pbi_updates.Overall label",
-              "nativeQueryRef": "Overall label"
+              "queryRef": "pbi_updates.Data notice",
+              "nativeQueryRef": "Data notice"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
@@ -60,7 +61,7 @@
                           "Entity": "pbi_updates"
                         }
                       },
-                      "Property": "Overall label color"
+                      "Property": "Data notice color"
                     }
                   }
                 }
@@ -84,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overall'"
+                  "Value": "'Data'"
                 }
               }
             }

@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_14",
   "position": {
-    "x": 530,
-    "y": 234,
+    "x": 16,
+    "y": 248,
     "z": 13000,
-    "width": 750,
-    "height": 250,
+    "width": 380,
+    "height": 228,
     "tabOrder": 13000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "barChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -27,36 +27,62 @@
                 }
               },
               "queryRef": "pbi_features.feature_key",
-              "nativeQueryRef": "feature_key"
-            },
+              "nativeQueryRef": "feature_key",
+              "displayName": "Reason"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "pbi_features"
                     }
                   },
-                  "Property": "category"
+                  "Property": "Praise authors"
                 }
               },
-              "queryRef": "pbi_features.category",
-              "nativeQueryRef": "category"
+              "queryRef": "pbi_features.Praise authors",
+              "nativeQueryRef": "Praise authors",
+              "displayName": "Praise"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "pbi_features"
                     }
                   },
-                  "Property": "support"
+                  "Property": "Criticism authors"
                 }
               },
-              "queryRef": "pbi_features.support",
-              "nativeQueryRef": "support"
+              "queryRef": "pbi_features.Criticism authors",
+              "nativeQueryRef": "Criticism authors",
+              "displayName": "Criticism"
             },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
+                  "Property": "Divided authors"
+                }
+              },
+              "queryRef": "pbi_features.Divided authors",
+              "nativeQueryRef": "Divided authors",
+              "displayName": "Divided"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -69,53 +95,70 @@
                 }
               },
               "queryRef": "pbi_features.Share with denominator",
-              "nativeQueryRef": "Share with denominator"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "change_text"
-                }
-              },
-              "queryRef": "pbi_features.change_text",
-              "nativeQueryRef": "change_text"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "positive_example"
-                }
-              },
-              "queryRef": "pbi_features.positive_example",
-              "nativeQueryRef": "positive_example"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "negative_example"
-                }
-              },
-              "queryRef": "pbi_features.negative_example",
-              "nativeQueryRef": "negative_example"
+              "nativeQueryRef": "Share with denominator",
+              "displayName": "Share"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#338CED'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Praise authors"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E76624'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Criticism authors"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00A888'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Divided authors"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -131,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reasons tied to this update'"
+                  "Value": "'Patch-related reasons (distinct authors)'"
                 }
               }
             }
@@ -185,7 +228,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'patch_related'"
+                          "Value": "'Patch related'"
                         }
                       }
                     ]

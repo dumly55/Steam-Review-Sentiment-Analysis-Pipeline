@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "evidence_05",
   "position": {
-    "x": 512,
-    "y": 66,
+    "x": 432,
+    "y": 80,
     "z": 4000,
-    "width": 248,
-    "height": 64,
+    "width": 196,
+    "height": 60,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "pbi_evidence.sentiment",
-              "nativeQueryRef": "sentiment"
+              "nativeQueryRef": "sentiment",
+              "displayName": "Sentiment"
             }
           ]
         }
@@ -41,41 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Sentiment'"
                 }
               }
             }

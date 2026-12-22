@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "timeline_06",
   "position": {
-    "x": 0,
-    "y": 430,
+    "x": 16,
+    "y": 148,
     "z": 5000,
-    "width": 860,
-    "height": 290,
+    "width": 820,
+    "height": 272,
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "pbi_daily_feedback.day_number",
-              "nativeQueryRef": "day_number"
+              "nativeQueryRef": "day_number",
+              "displayName": "Day since release"
             }
           ]
         },
@@ -41,29 +42,121 @@
                       "Entity": "pbi_daily_feedback"
                     }
                   },
-                  "Property": "Positive text share"
+                  "Property": "Items"
                 }
               },
-              "queryRef": "pbi_daily_feedback.Positive text share",
-              "nativeQueryRef": "Positive text share"
-            },
+              "queryRef": "pbi_daily_feedback.Items",
+              "nativeQueryRef": "Items",
+              "displayName": "Items"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_daily_feedback"
+                      "Entity": "pbi_sources"
                     }
                   },
-                  "Property": "Negative text share"
+                  "Property": "source_name"
                 }
               },
-              "queryRef": "pbi_daily_feedback.Negative text share",
-              "nativeQueryRef": "Negative text share"
+              "queryRef": "pbi_sources.source_name",
+              "nativeQueryRef": "source_name",
+              "displayName": "Source"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9887EF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "pbi_sources"
+                          }
+                        },
+                        "Property": "source_name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Steam reviews'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D28E05'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "pbi_sources"
+                          }
+                        },
+                        "Property": "source_name"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Update-page comments'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -79,7 +172,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of analyzed items with positive or negative text'"
+                  "Value": "'Eligible items per day'"
                 }
               }
             }

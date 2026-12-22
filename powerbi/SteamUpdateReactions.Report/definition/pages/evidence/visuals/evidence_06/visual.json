@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "evidence_06",
   "position": {
-    "x": 768,
-    "y": 66,
+    "x": 640,
+    "y": 80,
     "z": 5000,
-    "width": 248,
-    "height": 64,
+    "width": 196,
+    "height": 60,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "pbi_evidence.tier",
-              "nativeQueryRef": "tier"
+              "nativeQueryRef": "tier",
+              "displayName": "Tier"
             }
           ]
         }
@@ -41,41 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Tier'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_03",
   "position": {
-    "x": 0,
-    "y": 66,
+    "x": 16,
+    "y": 80,
     "z": 2000,
-    "width": 520,
-    "height": 64,
+    "width": 420,
+    "height": 60,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "pbi_updates.title",
-              "nativeQueryRef": "title"
+              "nativeQueryRef": "title",
+              "displayName": "Update"
             }
           ]
         }
@@ -47,19 +48,6 @@
           }
         }
       ],
-      "header": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "selection": [
         {
           "properties": {
@@ -67,28 +55,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Update'"
                 }
               }
             }

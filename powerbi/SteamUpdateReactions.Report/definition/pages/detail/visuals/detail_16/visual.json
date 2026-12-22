@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_16",
   "position": {
-    "x": 530,
-    "y": 494,
+    "x": 16,
+    "y": 488,
     "z": 15000,
-    "width": 750,
-    "height": 226,
+    "width": 380,
+    "height": 216,
     "tabOrder": 15000
   },
   "visual": {
@@ -20,64 +20,137 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_patch_changes"
+                      "Entity": "pbi_features"
                     }
                   },
-                  "Property": "change_number"
+                  "Property": "feature_key"
                 }
               },
-              "queryRef": "pbi_patch_changes.change_number",
-              "nativeQueryRef": "change_number"
+              "queryRef": "pbi_features.feature_key",
+              "nativeQueryRef": "feature_key",
+              "displayName": "Topic"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_patch_changes"
+                      "Entity": "pbi_features"
                     }
                   },
-                  "Property": "section"
+                  "Property": "tier"
                 }
               },
-              "queryRef": "pbi_patch_changes.section",
-              "nativeQueryRef": "section"
+              "queryRef": "pbi_features.tier",
+              "nativeQueryRef": "tier",
+              "displayName": "Tier"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_patch_changes"
+                      "Entity": "pbi_features"
                     }
                   },
-                  "Property": "text"
+                  "Property": "support"
                 }
               },
-              "queryRef": "pbi_patch_changes.text",
-              "nativeQueryRef": "text"
+              "queryRef": "pbi_features.support",
+              "nativeQueryRef": "support",
+              "displayName": "Support"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
+                  "Property": "Mention share"
+                }
+              },
+              "queryRef": "pbi_features.Mention share",
+              "nativeQueryRef": "Mention share",
+              "displayName": "Share"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "pbi_patch_changes"
-                  }
-                },
-                "Property": "change_number"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.feature_key"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.tier"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.support"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Mention share"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -93,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Patch-note changes given to the model'"
+                  "Value": "'Other topics (not used for the verdict)'"
                 }
               }
             }
@@ -102,5 +175,69 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "tier_other",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "pbi_features"
+              }
+            },
+            "Property": "tier"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "pbi_features",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "tier"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Tentative'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'General'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

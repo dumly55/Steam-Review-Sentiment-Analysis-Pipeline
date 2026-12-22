@@ -2,57 +2,38 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "timeline_09",
   "position": {
-    "x": 870,
-    "y": 440,
+    "x": 848,
+    "y": 276,
     "z": 8000,
-    "width": 410,
-    "height": 280,
+    "width": 416,
+    "height": 104,
     "tabOrder": 8000
   },
   "visual": {
-    "visualType": "lineChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_daily_feedback"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Day 0 starts at the release time. The window ends at the next release, or at the run cutoff for the latest (ongoing) update. Days with no feedback don't appear. Counts are items, not people.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#8B93A7"
                     }
-                  },
-                  "Property": "day_number"
-                }
-              },
-              "queryRef": "pbi_daily_feedback.day_number",
-              "nativeQueryRef": "day_number"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_daily_feedback"
-                    }
-                  },
-                  "Property": "Cumulative items"
-                }
-              },
-              "queryRef": "pbi_daily_feedback.Cumulative items",
-              "nativeQueryRef": "Cumulative items"
-            }
-          ]
+                  }
+                ]
+              }
+            ]
+          }
         }
-      }
+      ]
     },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -62,17 +43,51 @@
                 }
               }
             },
-            "text": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#151A2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cumulative items'"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#283048'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

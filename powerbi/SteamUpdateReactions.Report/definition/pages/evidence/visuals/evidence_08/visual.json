@@ -2,143 +2,68 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "evidence_08",
   "position": {
-    "x": 0,
-    "y": 140,
+    "x": 1056,
+    "y": 80,
     "z": 7000,
-    "width": 1280,
-    "height": 330,
+    "width": 208,
+    "height": 60,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_evidence"
+                      "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "feature_key"
+                  "Property": "Data notice"
                 }
               },
-              "queryRef": "pbi_evidence.feature_key",
-              "nativeQueryRef": "feature_key"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "sentiment"
-                }
-              },
-              "queryRef": "pbi_evidence.sentiment",
-              "nativeQueryRef": "sentiment"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "tier"
-                }
-              },
-              "queryRef": "pbi_evidence.tier",
-              "nativeQueryRef": "tier"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "evidence"
-                }
-              },
-              "queryRef": "pbi_evidence.evidence",
-              "nativeQueryRef": "evidence"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "change_text"
-                }
-              },
-              "queryRef": "pbi_evidence.change_text",
-              "nativeQueryRef": "change_text"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "author_known"
-                }
-              },
-              "queryRef": "pbi_evidence.author_known",
-              "nativeQueryRef": "author_known"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "created_at_utc"
-                }
-              },
-              "queryRef": "pbi_evidence.created_at_utc",
-              "nativeQueryRef": "created_at_utc"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_evidence"
-                    }
-                  },
-                  "Property": "permalink"
-                }
-              },
-              "queryRef": "pbi_evidence.permalink",
-              "nativeQueryRef": "permalink"
+              "queryRef": "pbi_updates.Data notice",
+              "nativeQueryRef": "Data notice"
             }
           ]
         }
       }
     },
     "objects": {
-      "values": [
+      "labels": [
         {
           "properties": {
-            "urlIcon": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pbi_updates"
+                        }
+                      },
+                      "Property": "Data notice color"
+                    }
+                  }
                 }
               }
             }
@@ -160,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quoted evidence (mentions, not people)'"
+                  "Value": "'Data'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_15",
   "position": {
-    "x": 0,
-    "y": 494,
+    "x": 408,
+    "y": 248,
     "z": 14000,
-    "width": 520,
-    "height": 226,
+    "width": 856,
+    "height": 228,
     "tabOrder": 14000
   },
   "visual": {
@@ -27,21 +27,8 @@
                 }
               },
               "queryRef": "pbi_features.feature_key",
-              "nativeQueryRef": "feature_key"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "category"
-                }
-              },
-              "queryRef": "pbi_features.category",
-              "nativeQueryRef": "category"
+              "nativeQueryRef": "feature_key",
+              "displayName": "Reason"
             },
             {
               "field": {
@@ -55,7 +42,8 @@
                 }
               },
               "queryRef": "pbi_features.support",
-              "nativeQueryRef": "support"
+              "nativeQueryRef": "support",
+              "displayName": "Support"
             },
             {
               "field": {
@@ -69,7 +57,8 @@
                 }
               },
               "queryRef": "pbi_features.Share with denominator",
-              "nativeQueryRef": "Share with denominator"
+              "nativeQueryRef": "Share with denominator",
+              "displayName": "Share of analyzed authors"
             },
             {
               "field": {
@@ -83,7 +72,8 @@
                 }
               },
               "queryRef": "pbi_features.change_text",
-              "nativeQueryRef": "change_text"
+              "nativeQueryRef": "change_text",
+              "displayName": "Patch change"
             },
             {
               "field": {
@@ -97,7 +87,8 @@
                 }
               },
               "queryRef": "pbi_features.positive_example",
-              "nativeQueryRef": "positive_example"
+              "nativeQueryRef": "positive_example",
+              "displayName": "Praise example"
             },
             {
               "field": {
@@ -111,11 +102,113 @@
                 }
               },
               "queryRef": "pbi_features.negative_example",
-              "nativeQueryRef": "negative_example"
+              "nativeQueryRef": "negative_example",
+              "displayName": "Criticism example"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.feature_key"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.support"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "160D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Share with denominator"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.change_text"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "145D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.positive_example"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "145D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.negative_example"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -131,7 +224,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Other topics (not used for the verdict)'"
+                  "Value": "'Reasons tied to this update'"
                 }
               }
             }
@@ -144,7 +237,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "tier_other",
+        "name": "tier_patch",
         "field": {
           "Column": {
             "Expression": {
@@ -185,14 +278,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'tentative'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'general'"
+                          "Value": "'Patch related'"
                         }
                       }
                     ]

@@ -2,201 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "overview_08",
   "position": {
-    "x": 0,
-    "y": 166,
+    "x": 772,
+    "y": 148,
     "z": 7000,
-    "width": 1280,
-    "height": 554,
+    "width": 240,
+    "height": 80,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "title"
-                }
-              },
-              "queryRef": "pbi_updates.title",
-              "nativeQueryRef": "title"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "version"
-                }
-              },
-              "queryRef": "pbi_updates.version",
-              "nativeQueryRef": "version"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "window_start_utc"
-                }
-              },
-              "queryRef": "pbi_updates.window_start_utc",
-              "nativeQueryRef": "window_start_utc"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "window_end_utc"
-                }
-              },
-              "queryRef": "pbi_updates.window_end_utc",
-              "nativeQueryRef": "window_end_utc"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "window_status"
-                }
-              },
-              "queryRef": "pbi_updates.window_status",
-              "nativeQueryRef": "window_status"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "as_of_utc"
-                }
-              },
-              "queryRef": "pbi_updates.as_of_utc",
-              "nativeQueryRef": "as_of_utc"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "run_status"
-                }
-              },
-              "queryRef": "pbi_updates.run_status",
-              "nativeQueryRef": "run_status"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "capped_sample"
-                }
-              },
-              "queryRef": "pbi_updates.capped_sample",
-              "nativeQueryRef": "capped_sample"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "overall_label"
-                }
-              },
-              "queryRef": "pbi_updates.overall_label",
-              "nativeQueryRef": "overall_label"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "basis"
-                }
-              },
-              "queryRef": "pbi_updates.basis",
-              "nativeQueryRef": "basis"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "reviews_label"
-                }
-              },
-              "queryRef": "pbi_updates.reviews_label",
-              "nativeQueryRef": "reviews_label"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "comments_label"
-                }
-              },
-              "queryRef": "pbi_updates.comments_label",
-              "nativeQueryRef": "comments_label"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "Eligible items"
-                }
-              },
-              "queryRef": "pbi_source_results.Eligible items",
-              "nativeQueryRef": "Eligible items"
-            },
             {
               "field": {
                 "Measure": {
@@ -210,87 +28,10 @@
               },
               "queryRef": "pbi_source_results.Analysis coverage",
               "nativeQueryRef": "Analysis coverage"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "caveats"
-                }
-              },
-              "queryRef": "pbi_updates.caveats",
-              "nativeQueryRef": "caveats"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "pbi_updates"
-                  }
-                },
-                "Property": "window_start_utc"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
-    },
-    "objects": {
-      "values": [
-        {
-          "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "pbi_updates"
-                        }
-                      },
-                      "Property": "Overall label color"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "pbi_updates.overall_label"
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -306,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Updates and their reception'"
+                  "Value": "'Analysis coverage'"
                 }
               }
             }

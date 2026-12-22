@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "overview_04",
   "position": {
-    "x": 320,
-    "y": 66,
+    "x": 904,
+    "y": 80,
     "z": 3000,
-    "width": 230,
-    "height": 84,
+    "width": 360,
+    "height": 60,
     "tabOrder": 3000
   },
   "visual": {
@@ -23,24 +23,47 @@
                       "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "Updates"
+                  "Property": "Data notice"
                 }
               },
-              "queryRef": "pbi_updates.Updates",
-              "nativeQueryRef": "Updates"
+              "queryRef": "pbi_updates.Data notice",
+              "nativeQueryRef": "Data notice"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryLabels": [
+      "labels": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pbi_updates"
+                        }
+                      },
+                      "Property": "Data notice color"
+                    }
+                  }
                 }
               }
             }
@@ -62,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Updates'"
+                  "Value": "'Data'"
                 }
               }
             }

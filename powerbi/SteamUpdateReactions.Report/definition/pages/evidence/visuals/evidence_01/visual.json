@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "evidence_01",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 16,
+    "y": 4,
     "z": 0,
-    "width": 820,
-    "height": 56,
+    "width": 756,
+    "height": 72,
     "tabOrder": 0
   },
   "visual": {
@@ -21,8 +21,20 @@
                   {
                     "value": "Evidence and coverage",
                     "textStyle": {
-                      "fontSize": "20pt",
-                      "fontWeight": "bold"
+                      "fontSize": "18pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#E5E7F0"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Every quote behind the numbers, linked to Steam, and how much of each source was analyzed.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#8B93A7"
                     }
                   }
                 ]
@@ -31,7 +43,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

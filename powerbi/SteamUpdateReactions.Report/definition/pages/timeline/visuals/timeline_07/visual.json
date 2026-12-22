@@ -2,64 +2,111 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "timeline_07",
   "position": {
-    "x": 870,
-    "y": 140,
+    "x": 16,
+    "y": 432,
     "z": 6000,
-    "width": 410,
-    "height": 150,
+    "width": 820,
+    "height": 272,
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "multiRowCard",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_updates"
+                      "Entity": "pbi_daily_feedback"
                     }
                   },
-                  "Property": "window_start_utc"
+                  "Property": "day_number"
                 }
               },
-              "queryRef": "pbi_updates.window_start_utc",
-              "nativeQueryRef": "window_start_utc"
+              "queryRef": "pbi_daily_feedback.day_number",
+              "nativeQueryRef": "day_number",
+              "displayName": "Day since release"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "Positive text share"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.Positive text share",
+              "nativeQueryRef": "Positive text share",
+              "displayName": "Positive"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_updates"
+                      "Entity": "pbi_daily_feedback"
                     }
                   },
-                  "Property": "window_end_utc"
+                  "Property": "Negative text share"
                 }
               },
-              "queryRef": "pbi_updates.window_end_utc",
-              "nativeQueryRef": "window_end_utc"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_updates"
-                    }
-                  },
-                  "Property": "window_status"
-                }
-              },
-              "queryRef": "pbi_updates.window_status",
-              "nativeQueryRef": "window_status"
+              "queryRef": "pbi_daily_feedback.Negative text share",
+              "nativeQueryRef": "Negative text share",
+              "displayName": "Negative"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#338CED'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_daily_feedback.Positive text share"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E76624'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_daily_feedback.Negative text share"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -75,7 +122,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Window'"
+                  "Value": "'Share of analyzed items with positive or negative text'"
                 }
               }
             }

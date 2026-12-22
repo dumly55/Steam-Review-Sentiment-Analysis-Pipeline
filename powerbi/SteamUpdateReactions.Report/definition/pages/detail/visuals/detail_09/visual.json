@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_09",
   "position": {
-    "x": 640,
-    "y": 140,
+    "x": 579,
+    "y": 148,
     "z": 8000,
-    "width": 155,
-    "height": 84,
+    "width": 127,
+    "height": 88,
     "tabOrder": 8000
   },
   "visual": {
@@ -23,30 +23,15 @@
                       "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Positive authors %"
+                  "Property": "Analyzed authors"
                 }
               },
-              "queryRef": "pbi_source_results.Positive authors %",
-              "nativeQueryRef": "Positive authors %"
+              "queryRef": "pbi_source_results.Analyzed authors",
+              "nativeQueryRef": "Analyzed authors"
             }
           ]
         }
       }
-    },
-    "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -62,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Positive % of N'"
+                  "Value": "'Analyzed'"
                 }
               }
             }

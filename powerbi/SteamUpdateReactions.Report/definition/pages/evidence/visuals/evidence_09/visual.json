@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "evidence_09",
   "position": {
-    "x": 0,
-    "y": 480,
+    "x": 16,
+    "y": 148,
     "z": 8000,
-    "width": 1280,
-    "height": 190,
+    "width": 1248,
+    "height": 330,
     "tabOrder": 8000
   },
   "visual": {
@@ -20,228 +20,253 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_updates"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "title"
+                  "Property": "feature_key"
                 }
               },
-              "queryRef": "pbi_updates.title",
-              "nativeQueryRef": "title"
+              "queryRef": "pbi_evidence.feature_key",
+              "nativeQueryRef": "feature_key",
+              "displayName": "Feature"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_sources"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "source_name"
+                  "Property": "sentiment"
                 }
               },
-              "queryRef": "pbi_sources.source_name",
-              "nativeQueryRef": "source_name"
+              "queryRef": "pbi_evidence.sentiment",
+              "nativeQueryRef": "sentiment",
+              "displayName": "Sentiment"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "collection_status"
+                  "Property": "tier"
                 }
               },
-              "queryRef": "pbi_source_results.collection_status",
-              "nativeQueryRef": "collection_status"
+              "queryRef": "pbi_evidence.tier",
+              "nativeQueryRef": "tier",
+              "displayName": "Tier"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "capped"
+                  "Property": "evidence"
                 }
               },
-              "queryRef": "pbi_source_results.capped",
-              "nativeQueryRef": "capped"
+              "queryRef": "pbi_evidence.evidence",
+              "nativeQueryRef": "evidence",
+              "displayName": "Quote"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "insufficient_reason"
+                  "Property": "change_text"
                 }
               },
-              "queryRef": "pbi_source_results.insufficient_reason",
-              "nativeQueryRef": "insufficient_reason"
+              "queryRef": "pbi_evidence.change_text",
+              "nativeQueryRef": "change_text",
+              "displayName": "Patch change"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "collected"
+                  "Property": "author_known"
                 }
               },
-              "queryRef": "pbi_source_results.collected",
-              "nativeQueryRef": "collected"
+              "queryRef": "pbi_evidence.author_known",
+              "nativeQueryRef": "author_known",
+              "displayName": "Author known"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "excluded_outside_window"
+                  "Property": "created_at_utc"
                 }
               },
-              "queryRef": "pbi_source_results.excluded_outside_window",
-              "nativeQueryRef": "excluded_outside_window"
+              "queryRef": "pbi_evidence.created_at_utc",
+              "nativeQueryRef": "created_at_utc",
+              "displayName": "Posted (UTC)"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_source_results"
+                      "Entity": "pbi_evidence"
                     }
                   },
-                  "Property": "excluded_edited_after_window"
+                  "Property": "permalink"
                 }
               },
-              "queryRef": "pbi_source_results.excluded_edited_after_window",
-              "nativeQueryRef": "excluded_edited_after_window"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "excluded_non_english"
-                }
-              },
-              "queryRef": "pbi_source_results.excluded_non_english",
-              "nativeQueryRef": "excluded_non_english"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "excluded_empty_text"
-                }
-              },
-              "queryRef": "pbi_source_results.excluded_empty_text",
-              "nativeQueryRef": "excluded_empty_text"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "eligible"
-                }
-              },
-              "queryRef": "pbi_source_results.eligible",
-              "nativeQueryRef": "eligible"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "analyzed"
-                }
-              },
-              "queryRef": "pbi_source_results.analyzed",
-              "nativeQueryRef": "analyzed"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "failed"
-                }
-              },
-              "queryRef": "pbi_source_results.failed",
-              "nativeQueryRef": "failed"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "pending"
-                }
-              },
-              "queryRef": "pbi_source_results.pending",
-              "nativeQueryRef": "pending"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "coverage"
-                }
-              },
-              "queryRef": "pbi_source_results.coverage",
-              "nativeQueryRef": "coverage"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "unknown_author_items"
-                }
-              },
-              "queryRef": "pbi_source_results.unknown_author_items",
-              "nativeQueryRef": "unknown_author_items"
+              "queryRef": "pbi_evidence.permalink",
+              "nativeQueryRef": "permalink",
+              "displayName": "Link"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.feature_key"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.sentiment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.tier"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.evidence"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "200D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.change_text"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.author_known"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.created_at_utc"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_evidence.permalink"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -257,7 +282,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Collection and analysis coverage'"
+                  "Value": "'Quoted evidence (mentions, not people)'"
                 }
               }
             }

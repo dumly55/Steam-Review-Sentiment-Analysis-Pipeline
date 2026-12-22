@@ -2,96 +2,32 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "detail_13",
   "position": {
-    "x": 0,
-    "y": 234,
+    "x": 1135,
+    "y": 148,
     "z": 12000,
-    "width": 520,
-    "height": 250,
+    "width": 127,
+    "height": 88,
     "tabOrder": 12000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "feature_key"
-                }
-              },
-              "queryRef": "pbi_features.feature_key",
-              "nativeQueryRef": "feature_key"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pbi_features"
+                      "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Praise authors"
+                  "Property": "Steam recommendation share"
                 }
               },
-              "queryRef": "pbi_features.Praise authors",
-              "nativeQueryRef": "Praise authors"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "Criticism authors"
-                }
-              },
-              "queryRef": "pbi_features.Criticism authors",
-              "nativeQueryRef": "Criticism authors"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "Divided authors"
-                }
-              },
-              "queryRef": "pbi_features.Divided authors",
-              "nativeQueryRef": "Divided authors"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "Share with denominator"
-                }
-              },
-              "queryRef": "pbi_features.Share with denominator",
-              "nativeQueryRef": "Share with denominator"
+              "queryRef": "pbi_source_results.Steam recommendation share",
+              "nativeQueryRef": "Steam recommendation share"
             }
           ]
         }
@@ -111,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Patch-related reasons (distinct authors)'"
+                  "Value": "'Recommended'"
                 }
               }
             }
@@ -120,62 +56,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "tier_patch",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "pbi_features"
-              }
-            },
-            "Property": "tier"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "f",
-              "Entity": "pbi_features",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "f"
-                          }
-                        },
-                        "Property": "tier"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'patch_related'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

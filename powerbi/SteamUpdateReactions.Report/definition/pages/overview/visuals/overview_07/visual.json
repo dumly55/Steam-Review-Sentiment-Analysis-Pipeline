@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "overview_07",
   "position": {
-    "x": 1040,
-    "y": 66,
+    "x": 520,
+    "y": 148,
     "z": 6000,
-    "width": 230,
-    "height": 84,
+    "width": 240,
+    "height": 80,
     "tabOrder": 6000
   },
   "visual": {
@@ -23,30 +23,15 @@
                       "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Analysis coverage"
+                  "Property": "Analyzed items"
                 }
               },
-              "queryRef": "pbi_source_results.Analysis coverage",
-              "nativeQueryRef": "Analysis coverage"
+              "queryRef": "pbi_source_results.Analyzed items",
+              "nativeQueryRef": "Analyzed items"
             }
           ]
         }
       }
-    },
-    "objects": {
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -62,7 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Analysis coverage'"
+                  "Value": "'Analyzed items'"
                 }
               }
             }
