@@ -8,7 +8,7 @@
 
 DROP VIEW IF EXISTS v_quality_checks, pbi_patch_changes, pbi_evidence, pbi_daily_feedback, pbi_features, pbi_source_results,
     pbi_sources, pbi_updates,
-    v_latest_update_results, v_update_reception, v_feature_reasons, v_source_reception,
+    v_latest_update_results, v_sentiment_check, v_update_reception, v_feature_reasons, v_source_reception,
     v_author_reactions, v_feature_authors, v_observations, v_run_feedback CASCADE;
 
 -- Grain: one row per run membership (run, update, source, item).
@@ -294,6 +294,43 @@ LEFT JOIN LATERAL (
     FROM jsonb_array_elements(r.timeline_snapshot) e
     WHERE (e ->> 'update_id')::bigint = ru.update_id
 ) snap ON TRUE;
+
+-- Grain: one row per (run, update) with analyzed reviews.
+-- An automatic check of the model's reading: its overall text sentiment against each reviewer's own Steam
+-- recommendation. Positive pairs with recommended, negative with not recommended. Mixed, neutral and
+-- unclear have no counterpart, so they are counted but left out of agreement and kappa. It never feeds a label.
+CREATE VIEW v_sentiment_check AS
+WITH cells AS (
+    SELECT run_id, update_id,
+           count(*) FILTER (WHERE overall_sentiment = 'positive' AND voted_up) AS positive_recommended,
+           count(*) FILTER (WHERE overall_sentiment = 'positive' AND NOT voted_up) AS positive_not_recommended,
+           count(*) FILTER (WHERE overall_sentiment = 'negative' AND voted_up) AS negative_recommended,
+           count(*) FILTER (WHERE overall_sentiment = 'negative' AND NOT voted_up) AS negative_not_recommended,
+           count(*) FILTER (WHERE overall_sentiment = 'mixed' AND voted_up) AS mixed_recommended,
+           count(*) FILTER (WHERE overall_sentiment = 'mixed' AND NOT voted_up) AS mixed_not_recommended,
+           count(*) FILTER (WHERE overall_sentiment IN ('neutral', 'unclear') AND voted_up) AS neutral_recommended,
+           count(*) FILTER (WHERE overall_sentiment IN ('neutral', 'unclear') AND NOT voted_up) AS neutral_not_recommended
+    FROM v_run_feedback
+    WHERE source_type = 'review' AND eligibility = 'eligible' AND overall_sentiment IS NOT NULL AND voted_up IS NOT NULL
+    GROUP BY run_id, update_id
+), totals AS (
+    SELECT cells.*,
+           positive_recommended + positive_not_recommended + negative_recommended + negative_not_recommended AS decided,
+           positive_recommended + negative_not_recommended AS agreeing,
+           -- chance agreement: P(model positive) * P(recommended) + P(model negative) * P(not recommended)
+           ((positive_recommended + positive_not_recommended)::numeric * (positive_recommended + negative_recommended)
+            + (negative_recommended + negative_not_recommended)::numeric * (positive_not_recommended + negative_not_recommended))
+           / NULLIF((positive_recommended + positive_not_recommended + negative_recommended + negative_not_recommended)::numeric ^ 2, 0)
+               AS expected
+    FROM cells
+)
+SELECT run_id, update_id,
+       positive_recommended, positive_not_recommended, negative_recommended, negative_not_recommended,
+       mixed_recommended, mixed_not_recommended, neutral_recommended, neutral_not_recommended,
+       decided, agreeing,
+       round(agreeing::numeric / NULLIF(decided, 0), 4) AS agreement,
+       round((agreeing::numeric / NULLIF(decided, 0) - expected) / NULLIF(1 - expected, 0), 4) AS kappa
+FROM totals;
 
 -- Grain: one row per update: its most recent completed or partial run.
 CREATE VIEW v_latest_update_results AS

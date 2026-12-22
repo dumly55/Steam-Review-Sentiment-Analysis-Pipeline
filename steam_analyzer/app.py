@@ -285,6 +285,14 @@ def reasons_table(rows: list[dict]) -> pd.DataFrame:
     } for r in rows])
 
 
+def check_table(c: dict) -> pd.DataFrame:
+    """Model sentiment (rows) against the reviewer's own Steam recommendation (columns), in reviews."""
+    rows = {"Positive": "positive", "Negative": "negative", "Mixed": "mixed", "Neutral or unclear": "neutral"}
+    return pd.DataFrame({"Recommended": [c[f"{k}_recommended"] for k in rows.values()],
+                         "Not recommended": [c[f"{k}_not_recommended"] for k in rows.values()]},
+                        index=pd.Index(list(rows), name="Model sentiment"))
+
+
 REASON_COLUMNS = {"Source": st.column_config.LinkColumn("Source", display_text="Open")}
 
 
@@ -321,7 +329,8 @@ def show_run(run_id: int, was_active: bool = False) -> None:
                                    {s: (res.reasons(conn, run_id, u["update_id"], s),
                                         res.reasons(conn, run_id, u["update_id"], s,
                                                     ("tentative", "general", "unrelated")))
-                                    for s in ("review", "comment")})
+                                    for s in ("review", "comment")},
+                                   res.sentiment_check(conn, run_id, u["update_id"]))
                   for u in updates}
     if was_active and not active:
         st.rerun()  # the worker just finished: redraw the whole page, not only this panel
@@ -358,7 +367,7 @@ def show_run(run_id: int, was_active: bool = False) -> None:
                                                     min_value=0.0, max_value=1.0, format="percent")})
 
     for u in updates:
-        sources, by_source = detail[u["update_id"]]
+        sources, by_source, check = detail[u["update_id"]]
         with st.container(border=True):
             st.markdown(f"#### {u['title']}")
             end = "ongoing" if u["window_status"] == "ongoing" else fmt(u["window_end"])
@@ -371,6 +380,15 @@ def show_run(run_id: int, was_active: bool = False) -> None:
                 source_cards(sources)
                 with st.expander("All counts and exclusions"):
                     st.dataframe(source_table(sources), width="stretch")
+            if check:
+                with st.expander("Model check: sentiment against each reviewer's thumbs up/down"):
+                    st.markdown(res.sentiment_check_text(check) + ".")
+                    st.dataframe(check_table(check), width="stretch")
+                    st.caption("Steam reviews only, because comments have no thumbs up/down. Positive should match "
+                               "recommended and negative not recommended; mixed and neutral answers have no "
+                               "counterpart, so they are shown but not scored. Kappa corrects agreement for chance "
+                               "(1 is perfect, 0 is chance). This checks how the model reads tone, not which "
+                               "update a review is about.")
             tabs = st.tabs([res.SOURCE_LABELS[s] for s in ("review", "comment")])
             for tab, source_type in zip(tabs, ("review", "comment")):
                 principal, other = by_source[source_type]

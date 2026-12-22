@@ -102,6 +102,8 @@ def test_results_preview_shows_labels_counts_and_denominators(app):
     reasons = next(d.value for d in at.dataframe if "Feature" in d.value.columns)
     assert reasons.iloc[0]["Authors"] == "1 of 1 analyzed authors (100%)"
     assert reasons.iloc[0]["Example"] == "The new update broke matchmaking"
+    # One scored review: agreement is defined, kappa is not (every answer in one class), so it is left out.
+    assert "thumbs up/down on 1 of 1 reviews (100.0%)." in markdown
 
 
 def test_progress_cancel_and_resume_controls(app):

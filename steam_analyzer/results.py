@@ -47,6 +47,20 @@ def reasons(conn: psycopg.Connection, run_id: int, update_id: int, source_type: 
                  (run_id, update_id, source_type, list(tiers)))
 
 
+def sentiment_check(conn: psycopg.Connection, run_id: int, update_id: int) -> dict | None:
+    """The model's review sentiment against each reviewer's own thumbs up/down, or None without analyzed reviews."""
+    rows = _rows(conn, "SELECT * FROM v_sentiment_check WHERE run_id = %s AND update_id = %s", (run_id, update_id))
+    return rows[0] if rows else None
+
+
+def sentiment_check_text(c: dict) -> str:
+    if not c["decided"]:
+        return "No analyzed review had a clearly positive or negative tone to compare."
+    kappa = f", Cohen's kappa {c['kappa']:.2f}" if c["kappa"] is not None else ""
+    return (f"The model's sentiment matches the reviewer's own thumbs up/down on {c['agreeing']} of "
+            f"{c['decided']} reviews ({c['agreement']:.1%}{kappa})")
+
+
 def feature_name(key: str) -> str:
     return "The update overall" if key == "update_overall" else key.replace("_", " ")
 
