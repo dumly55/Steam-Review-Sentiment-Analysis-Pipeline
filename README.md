@@ -4,6 +4,10 @@
 
 > **Status: the full pipeline works on live data.** Collection, local AI analysis, SQL labels, the control panel and the Power BI report all run end to end. The first full example run (Helldivers 2 update 7.2.2: 4,863 reviews and comments collected, 4,267 analyzed) is written up in [docs/example_run.md](docs/example_run.md). In that run the model's reading of each review's tone matched the reviewer's own thumbs up/down 96.3% of the time (Cohen's kappa 0.87), checked automatically (see [Model check and data quality](#model-check-and-data-quality)). What was verified against live Steam data is in [docs/source_findings.md](docs/source_findings.md).
 
+![Power BI Update detail page for Helldivers 2 update 7.2.2: Negative overall and from Steam reviews, 1,102 authors, 95.5% negative, with the leading reasons (update overall, crashes, anti-cheat) and the patch-note changes](docs/images/update_detail.png)
+
+*The Power BI Update detail page for Helldivers 2 update 7.2.2, from the live example run.*
+
 ## What it does
 
 Pick a game and one or more of its updates. The default game is Helldivers 2 (app ID 553850); paste any Steam store link in the control panel to add another game and load its update history. For each update, the pipeline:
@@ -195,6 +199,12 @@ Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **
 - **Update detail**: labels, author shares of N and the leading reasons with their denominators.
 - **Timeline**: items per day since release and the share with positive or negative text.
 - **Evidence**: every quote with a link back to Steam, plus collection and exclusion counts.
+
+| Overview | Update detail |
+| --- | --- |
+| ![Overview page: Helldivers 2 updates 7.1.1 and 7.2.2 with their labels, coverage and run details](docs/images/overview.png) | ![Update detail page for 7.2.2 from Steam reviews](docs/images/update_detail.png) |
+| **Timeline** | **Evidence** |
+| ![Timeline page for 7.2.2: eligible items per day by source, positive and negative share per day, and cumulative items](docs/images/timeline.png) | ![Evidence page for 7.2.2 filtered to positive quotes, with the coverage table for both sources](docs/images/evidence.png) |
 
 Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals stay blank are in [docs/power_bi.md](docs/power_bi.md).
 
