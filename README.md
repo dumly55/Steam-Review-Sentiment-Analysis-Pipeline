@@ -194,10 +194,10 @@ These labels describe reception **among the analyzed feedback authors**. They ar
 
 Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **Refresh**. The project imports seven `pbi_` SQL views in Import mode, which only show the latest finished run of each update, so every relationship uses a single key. It has four pages:
 
-- **Update overview**: every analyzed update with its window, source labels and overall label.
+- **Overview**: every analyzed update with its window, source labels and overall label.
 - **Update detail**: labels, author shares of N and the leading reasons with their denominators.
-- **Feedback timeline**: items per day since release and the share with positive or negative text.
-- **Evidence and coverage**: every quote with a link back to Steam, plus collection and exclusion counts.
+- **Timeline**: items per day since release and the share with positive or negative text.
+- **Evidence**: every quote with a link back to Steam, plus collection and exclusion counts.
 
 Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals stay blank are in [docs/power_bi.md](docs/power_bi.md).
 
