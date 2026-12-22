@@ -83,6 +83,6 @@ The Run button only updates PostgreSQL. Power BI shows the new results after you
 
 ## How the project was checked
 
-- Every report file validates against the Microsoft JSON schema version it declares (report 3.2.0, page 2.1.0, visual container 2.8.0), and the theme validates against the report theme schema.
+- Before Power BI Desktop first saved the project, every report file validated against the Microsoft JSON schema version it declared (report 3.2.0, page 2.1.0, visual container 2.8.0), and the theme validated against the report theme schema. Desktop's save moves some files to newer schema versions that Microsoft has not published yet.
 - The model loads in the Tabular Object Model that ships with Power BI Desktop, with 7 tables, 9 relationships and 34 measures.
 - Power BI Desktop 2.161 refreshes the project from a local database and shows all four pages with live and demo data. All 34 measures evaluate without errors, and the item counts per update, quote counts and cumulative daily counts match the same SQL views.
