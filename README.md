@@ -6,7 +6,7 @@
 
 ![Power BI Update detail page for Helldivers 2 update 7.2.2: Negative overall and from Steam reviews, 1,102 authors, 95.5% negative, with the leading reasons (update overall, crashes, anti-cheat) and the patch-note changes](docs/images/update_detail.png)
 
-*The Power BI Update detail page for Helldivers 2 update 7.2.2, from the live example run.*
+*The Power BI Update detail page for Helldivers 2 update 7.2.2, from the live example run. [View all four report pages (PDF)](docs/power_bi_report.pdf).*
 
 ## What it does
 
@@ -205,6 +205,8 @@ Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **
 | ![Overview page: Helldivers 2 updates 7.1.1 and 7.2.2 with their labels, coverage and run details](docs/images/overview.png) | ![Update detail page for 7.2.2 from Steam reviews](docs/images/update_detail.png) |
 | **Timeline** | **Evidence** |
 | ![Timeline page for 7.2.2: eligible items per day by source, positive and negative share per day, and cumulative items](docs/images/timeline.png) | ![Evidence page for 7.2.2 filtered to positive quotes, with the coverage table for both sources](docs/images/evidence.png) |
+
+All four pages are also in one PDF: [docs/power_bi_report.pdf](docs/power_bi_report.pdf).
 
 Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals show n/a are in [docs/power_bi.md](docs/power_bi.md).
 
