@@ -59,7 +59,7 @@ Power BI remembers the credentials, so later refreshes are one click.
 
 ## Pages
 
-Every page has the same layout: the title and the page buttons at the top, one row of filters below them with a **Data** notice at its right end, then the visuals. The notice says "Live Steam data", or "Includes invented demo data" in amber when the synthetic demo game is in view.
+Every page has the same layout: the title and the page buttons at the top, one row of filters below them with a **Data** notice at its right end, then the visuals. The notice says "Live Steam data", or "Includes invented demo data" in amber when the synthetic demo game is in view. The Update detail, Timeline and Evidence pages open on the [example run](example_run.md) (Devoid of Liberty: 7.2.2); if your database doesn't have that update, the pages stay empty until you pick one of yours in the **Update** filter. Reasons and topics are listed with the most mentioned first.
 
 | Page | What it shows |
 | --- | --- |
