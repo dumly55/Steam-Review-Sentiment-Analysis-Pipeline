@@ -6,7 +6,10 @@ table pbi_daily_feedback
 	measure 'Cumulative items' =
 			VAR lastDay = MAX ( pbi_daily_feedback[day_number] )
 			RETURN
-			    CALCULATE ( [Items], pbi_daily_feedback[day_number] <= lastDay )
+			    IF (
+			        NOT ISBLANK ( lastDay ),
+			        CALCULATE ( [Items], pbi_daily_feedback[day_number] <= lastDay )
+			    )
 		formatString: #,0
 
 	measure 'Positive text share' = DIVIDE ( SUM ( pbi_daily_feedback[text_positive] ), SUM ( pbi_daily_feedback[analyzed_items] ) )
