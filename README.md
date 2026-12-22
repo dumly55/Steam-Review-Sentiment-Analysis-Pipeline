@@ -206,7 +206,7 @@ Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **
 | **Timeline** | **Evidence** |
 | ![Timeline page for 7.2.2: eligible items per day by source, positive and negative share per day, and cumulative items](docs/images/timeline.png) | ![Evidence page for 7.2.2 filtered to positive quotes, with the coverage table for both sources](docs/images/evidence.png) |
 
-Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals stay blank are in [docs/power_bi.md](docs/power_bi.md).
+Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals show n/a are in [docs/power_bi.md](docs/power_bi.md).
 
 ## Model check and data quality
 
