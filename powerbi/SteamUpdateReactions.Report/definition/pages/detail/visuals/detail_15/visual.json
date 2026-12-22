@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "detail_15",
   "position": {
     "x": 408,
     "y": 248,
     "z": 14000,
-    "width": 856,
     "height": 228,
+    "width": 856,
     "tabOrder": 14000
   },
   "visual": {
@@ -29,6 +29,21 @@
               "queryRef": "pbi_features.feature_key",
               "nativeQueryRef": "feature_key",
               "displayName": "Reason"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
+                  "Property": "Feature authors"
+                }
+              },
+              "queryRef": "pbi_features.Feature authors",
+              "nativeQueryRef": "Feature authors",
+              "displayName": "Authors"
             },
             {
               "field": {
@@ -107,6 +122,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pbi_features"
+                  }
+                },
+                "Property": "Feature authors"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -116,7 +149,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "100D"
                 }
               }
             }
@@ -130,7 +163,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "pbi_features.Feature authors"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
                 }
               }
             }
@@ -144,7 +191,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "160D"
+                  "Value": "140D"
                 }
               }
             }
@@ -158,7 +205,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "120D"
                 }
               }
             }
@@ -207,6 +254,11 @@
               }
             }
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

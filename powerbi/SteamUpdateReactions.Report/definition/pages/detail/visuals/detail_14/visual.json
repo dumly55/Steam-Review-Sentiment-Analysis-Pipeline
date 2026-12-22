@@ -43,6 +43,21 @@
                       "Entity": "pbi_features"
                     }
                   },
+                  "Property": "Feature authors"
+                }
+              },
+              "queryRef": "pbi_features.Feature authors",
+              "nativeQueryRef": "Feature authors",
+              "displayName": "Authors"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
                   "Property": "Share with denominator"
                 }
               },
@@ -101,6 +116,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pbi_features"
+                  }
+                },
+                "Property": "Feature authors"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
