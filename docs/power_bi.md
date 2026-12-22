@@ -2,14 +2,14 @@
 
 The report is a Power BI project in [`powerbi/`](../powerbi/): open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop. A project is plain text that works with git:
 
-- `SteamUpdateReactions.SemanticModel/` is the data model in TMDL: the seven tables, their relationships, column settings and 34 DAX measures (one file per table under `definition/tables/`).
+- `SteamUpdateReactions.SemanticModel/` is the data model in TMDL: the seven tables, their relationships, column settings and 42 DAX measures (one file per table under `definition/tables/`).
 - `SteamUpdateReactions.Report/` holds the four report pages, one JSON file per visual, and the colour theme.
 
 The model imports seven PostgreSQL views whose names start with `pbi_`. They are the stable contract between the pipeline and Power BI: the pipeline can change its tables, but these views keep their names, columns and grain. Power BI Desktop is free and runs on Windows. The report uses **Import** mode, which means it keeps a copy of the data and shows new results only after you click **Refresh**.
 
 ## Data model
 
-Each view shows only the **latest completed or partial run of each update**, so `update_id` on its own identifies an update and every relationship uses a single column. Timestamps are UTC. The model shows code values as readable text, for example `patch_related` as "Patch related".
+Each view shows only the **latest completed or partial run of each update**, so `update_id` on its own identifies an update and every relationship uses a single column. Timestamps are UTC. The model shows code values as readable text, for example `patch_related` as "Patch related", and no cell is left empty: a missing value reads as plain words, such as "Not tied to a listed change", "No praise quoted" or "Enough for a label".
 
 | Table | One row per | Role |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ erDiagram
 
 All nine relationships are many-to-one with a single filter direction, so filters flow from the two lookup tables to the data tables and never from one data table to another. That keeps every update's window and denominator separate.
 
-**Why some author numbers are blank in totals.** Distinct-author counts come from SQL. They can't be added up: the same person can post during several updates and in both sources, so two updates with 50 authors each don't make 100 people. The author measures therefore show a value only when a visual narrows to one row of their table (one update and one source, plus one feature for feature measures), and stay blank in totals. Author-count columns are set to **Don't summarize** for the same reason. Item counts, such as eligible or analyzed items, can be added up and have normal totals.
+**Why some author numbers show n/a.** Distinct-author counts come from SQL. They can't be added up: the same person can post during several updates and in both sources, so two updates with 50 authors each don't make 100 people. The author measures therefore show a value only when a visual narrows to one row of their table (one update and one source, plus one feature for feature measures). The Update detail cards show "n/a" otherwise, and also for the Steam recommendation share of comments, which have no thumbs up/down. Author-count columns are set to **Don't summarize** for the same reason. Item counts, such as eligible or analyzed items, can be added up and have normal totals.
 
 ## Open the report
 
@@ -84,5 +84,5 @@ The Run button only updates PostgreSQL. Power BI shows the new results after you
 ## How the project was checked
 
 - Before Power BI Desktop first saved the project, every report file validated against the Microsoft JSON schema version it declared (report 3.2.0, page 2.1.0, visual container 2.8.0), and the theme validated against the report theme schema. Desktop's save moves some files to newer schema versions that Microsoft has not published yet.
-- The model loads in the Tabular Object Model that ships with Power BI Desktop, with 7 tables, 9 relationships and 34 measures.
-- Power BI Desktop 2.161 refreshes the project from a local database and shows all four pages with live and demo data. All 34 measures evaluate without errors, and the item counts per update, quote counts and cumulative daily counts match the same SQL views.
+- The model loads in the Tabular Object Model that ships with Power BI Desktop, with 7 tables, 9 relationships and 42 measures.
+- Power BI Desktop 2.161 refreshes the project from a local database and shows all four pages with live and demo data. All 42 measures evaluate without errors, every card and table cell has a value for every update and source, and the item counts per update, quote counts and cumulative daily counts match the same SQL views.
