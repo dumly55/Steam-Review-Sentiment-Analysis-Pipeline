@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Model accuracy has not been measured against human labels yet. AI-derived labels are exploratory. See docs/validation.md.",
+                    "value": "Labels and reasons come from a local AI model. Its review sentiment matches the reviewers' own thumbs up/down 96.3% of the time in the 7.2.2 run (docs/validation.md). Every quote links back to Steam.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#8B93A7"
