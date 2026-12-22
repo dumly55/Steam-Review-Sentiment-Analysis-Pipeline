@@ -37,7 +37,8 @@ TIMELINE = [
 @pytest.fixture
 def conn():
     init_db(DATABASE_URL)
-    with psycopg.connect(DATABASE_URL) as c:
+    # UTC session: a local time in the repeated DST hour never compares equal to a UTC time (PEP 495)
+    with psycopg.connect(DATABASE_URL, options="-c TimeZone=UTC") as c:
         cleanup_app(c, TEST_APP)
         c.execute("INSERT INTO games (app_id, name) VALUES (%s, 'Test game')", (TEST_APP,))
         c.commit()
