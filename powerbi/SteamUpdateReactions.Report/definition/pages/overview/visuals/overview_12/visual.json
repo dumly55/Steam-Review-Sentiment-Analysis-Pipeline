@@ -3,9 +3,9 @@
   "name": "overview_12",
   "position": {
     "x": 924,
-    "y": 502,
+    "y": 466,
     "z": 11000,
-    "height": 202,
+    "height": 238,
     "width": 340,
     "tabOrder": 11000
   },
@@ -70,6 +70,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pbi_source_results"
+                  }
+                },
+                "Property": "Eligible items"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -154,6 +172,33 @@
                 }
               }
             ]
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "15L"
+                }
+              }
+            },
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "55L"
+                }
+              }
+            }
           }
         }
       ]
