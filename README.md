@@ -40,6 +40,7 @@ steam_analyzer/   Python package
   extraction.py     prompt, JSON schema, validation, cache key and the Ollama client
   pipeline.py       processing a run: collect, check eligibility, analyze, aggregate
   results.py        reads results from the SQL views
+  validation.py     blind labeling sample and scoring against human labels
   demo.py           the synthetic demo game (invented data)
   app.py            Streamlit control panel
 sql/              schema.sql (tables) and views.sql (all counting and labels)
@@ -84,6 +85,9 @@ python -m steam_analyzer cancel 12   # ask run 12 to stop after the items it is 
 python -m steam_analyzer process 12  # resume run 12 after a cancel, Ctrl+C or a failure; finished work is kept
 python -m steam_analyzer results 12  # print run 12's labels, counts and leading reasons
 python -m steam_analyzer demo        # run the SYNTHETIC demo end to end in seconds (no Steam or Ollama needed)
+python -m steam_analyzer quality     # data quality checks; exits with an error if an integrity check fails
+python -m steam_analyzer label-export 12             # blind sample of run 12 for human labeling (data\labels\)
+python -m steam_analyzer label-score <labels csv>    # compare the human labels with the model's answers
 pytest                               # database tests use synthetic data and clean up after themselves
 streamlit run steam_analyzer/app.py  # control panel
 ```
@@ -155,7 +159,7 @@ Each eligible item is sent to the local model (default `qwen3:8b` via Ollama) wi
 - An answer is rejected if it breaks the schema, names the wrong item, cites a change that does not exist, or quotes evidence that does not appear in the feedback (whitespace differences are ignored). A rejected answer is retried with the reason, up to the configured number of attempts; after that the item is recorded as **failed** and stays in the coverage denominator.
 - Requests use a pinned seed and temperature 0, but local models are still not fully deterministic, so every result is cached rather than recomputed.
 - Long feedback and very long patch notes are cut to fit the model's input, and the cut is recorded and shown.
-- Passing validation means the answer is well formed and grounded in the text. It does not mean the interpretation is correct. **Accuracy has not been measured yet**; a human-labeled validation set is on the roadmap.
+- Passing validation means the answer is well formed and grounded in the text. It does not mean the interpretation is correct. **Accuracy has not been measured yet**; see [Model validation and data quality](#model-validation-and-data-quality).
 
 **Cache.** Assessments are reused across runs. The cache key covers the item, the exact text, the patch-note context and instructions, the model name and digest, the prompt and schema versions, and the inference settings. Changing any of those re-analyzes the affected items. Changing a label threshold does not need new inference: the SQL views simply recompute.
 
@@ -194,6 +198,17 @@ Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **
 - **Evidence and coverage**: every quote with a link back to Steam, plus collection and exclusion counts.
 
 Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals stay blank are in [docs/power_bi.md](docs/power_bi.md).
+
+## Model validation and data quality
+
+**Status: pending.** No human-labeled sample has been scored yet, so every AI-derived label is exploratory.
+
+- `label-export` writes about 100 analyzed items from one real run to a CSV file *without* the model's answers, stratified by source and sentiment so rare answers such as mixed or unclear appear.
+- A person labels each item's sentiment and update relevance, using the same definitions the model receives.
+- `label-score` reports agreement, Cohen's kappa, confusion matrices, per-source agreement, and precision, recall and F1 for "is this about the update?". It then asks for a yes/no check of each extracted feature.
+- `quality` runs the checks in the `v_quality_checks` SQL view: feedback outside its window, evidence quotes not found in the text, answers made from different text, unanalyzed items in finished runs and populations out of order must all be zero. It also reports failed answers, exclusions, unknown authors, incomplete sources and uncertain windows.
+
+The method, label definitions and results are in [docs/validation.md](docs/validation.md).
 
 ## Synthetic demo
 
@@ -234,6 +249,7 @@ Put it in your client's user-level config so the password stays out of the repo.
 - [X] SQL aggregation and reception labels, with a results preview and a synthetic demo
 - [X] Multi-update runs: progress by update and source, cancellation and resume from the control panel
 - [X] Power BI reporting views and a four-page report (TMDL data model)
+- [X] Data quality checks and a blind labeling and scoring workflow
 - [ ] Human-labeled validation set and measured model accuracy
 
 ## License
