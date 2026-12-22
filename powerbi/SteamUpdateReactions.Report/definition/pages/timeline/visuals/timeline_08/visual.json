@@ -32,17 +32,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "pbi_updates"
                     }
                   },
-                  "Property": "window_end_utc"
+                  "Property": "Window ends"
                 }
               },
-              "queryRef": "pbi_updates.window_end_utc",
-              "nativeQueryRef": "window_end_utc",
+              "queryRef": "pbi_updates.Window ends",
+              "nativeQueryRef": "Window ends",
               "displayName": "Ends (UTC)"
             },
             {

@@ -23,11 +23,11 @@
                       "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Mixed authors %"
+                  "Property": "Mixed authors % text"
                 }
               },
-              "queryRef": "pbi_source_results.Mixed authors %",
-              "nativeQueryRef": "Mixed authors %"
+              "queryRef": "pbi_source_results.Mixed authors % text",
+              "nativeQueryRef": "Mixed authors % text"
             }
           ]
         }

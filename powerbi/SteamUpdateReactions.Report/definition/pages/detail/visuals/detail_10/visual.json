@@ -23,11 +23,11 @@
                       "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Positive authors %"
+                  "Property": "Positive authors % text"
                 }
               },
-              "queryRef": "pbi_source_results.Positive authors %",
-              "nativeQueryRef": "Positive authors %"
+              "queryRef": "pbi_source_results.Positive authors % text",
+              "nativeQueryRef": "Positive authors % text"
             }
           ]
         }

@@ -23,11 +23,11 @@
                       "Entity": "pbi_source_results"
                     }
                   },
-                  "Property": "Steam recommendation share"
+                  "Property": "Steam recommendation share text"
                 }
               },
-              "queryRef": "pbi_source_results.Steam recommendation share",
-              "nativeQueryRef": "Steam recommendation share"
+              "queryRef": "pbi_source_results.Steam recommendation share text",
+              "nativeQueryRef": "Steam recommendation share text"
             }
           ]
         }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "evidence_10",
   "position": {
     "x": 16,
     "y": 490,
     "z": 9000,
-    "width": 1248,
     "height": 158,
+    "width": 1248,
     "tabOrder": 9000
   },
   "visual": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "pbi_source_results.insufficient_reason",
               "nativeQueryRef": "insufficient_reason",
-              "displayName": "Why insufficient"
+              "displayName": "Evidence for a label"
             },
             {
               "field": {
@@ -484,6 +484,11 @@
           "selector": {
             "metadata": "pbi_source_results.unknown_author_items"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

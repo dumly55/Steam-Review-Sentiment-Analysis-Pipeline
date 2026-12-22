@@ -183,8 +183,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Other topics (not used for the verdict)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
+                  "Property": "Other topics title"
                 }
               }
             }
