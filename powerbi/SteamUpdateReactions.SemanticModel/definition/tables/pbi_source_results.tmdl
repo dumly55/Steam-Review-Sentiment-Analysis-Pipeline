@@ -74,6 +74,30 @@ table pbi_source_results
 			)
 		lineageTag: 16b8c2d6-5fb0-4f7b-b8a6-9660f7e38801
 
+	measure 'Authors (N) text' = VAR v = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[qualifying_update_authors] ) ) RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "#,0" ) )
+		displayFolder: Card text
+		lineageTag: 4400e54d-2444-4a41-9a45-e4e4040a72c2
+
+	measure 'Analyzed authors text' = VAR v = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[analyzed_authors] ) ) RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "#,0" ) )
+		displayFolder: Card text
+		lineageTag: 300f2231-0255-436a-b1b8-982acfc5beae
+
+	measure 'Positive authors % text' = VAR v = [Positive authors %] RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "0.0%" ) )
+		displayFolder: Card text
+		lineageTag: 3269fa35-db67-4f60-adde-a8bf6116163d
+
+	measure 'Negative authors % text' = VAR v = [Negative authors %] RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "0.0%" ) )
+		displayFolder: Card text
+		lineageTag: aa28820f-fa77-462c-a592-ccde92d7794c
+
+	measure 'Mixed authors % text' = VAR v = [Mixed authors %] RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "0.0%" ) )
+		displayFolder: Card text
+		lineageTag: d0f6ab20-f5d3-4d58-a451-73a079e9032d
+
+	measure 'Steam recommendation share text' = VAR v = [Steam recommendation share] RETURN IF ( ISBLANK ( v ), "n/a", FORMAT ( v, "0.0%" ) )
+		displayFolder: Card text
+		lineageTag: fcaa3afd-a7a3-4860-ae1f-d8b52f216e7b
+
 	column run_id
 		dataType: int64
 		formatString: 0
@@ -326,9 +350,10 @@ table pbi_source_results
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
 				    View = Source{[Schema = "public", Item = "pbi_source_results"]}[Data],
 				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
-				    Result = Table.TransformColumns(View, {{"collection_status", Readable, type nullable text}, {"insufficient_reason", Readable, type nullable text}})
+				    Result = Table.TransformColumns(View, {{"collection_status", Readable, type nullable text}, {"insufficient_reason", Readable, type nullable text}}),
+				    Filled = Table.TransformColumns(Result, {{"insufficient_reason", each if _ = null or _ = "" then "Enough for a label" else _, type text}})
 				in
-				    Result
+				    Filled
 
 	annotation PBI_ResultType = Table
 

@@ -30,6 +30,13 @@ table pbi_features
 			)
 		lineageTag: 3102b3ce-7ba9-4a77-8a18-a77e7c200171
 
+	measure 'Other topics title' =
+			IF (
+			    ISBLANK ( CALCULATE ( COUNTROWS ( pbi_features ), pbi_features[tier] <> "Patch related" ) ),
+			    "Other topics: none for this update and source",
+			    "Other topics (not used for the verdict)"
+			)
+
 	column run_id
 		dataType: int64
 		formatString: 0
@@ -195,9 +202,10 @@ table pbi_features
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
 				    View = Source{[Schema = "public", Item = "pbi_features"]}[Data],
 				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
-				    Result = Table.TransformColumns(View, {{"feature_key", Readable, type nullable text}, {"category", Readable, type nullable text}, {"tier", Readable, type nullable text}, {"support", Readable, type nullable text}})
+				    Result = Table.TransformColumns(View, {{"feature_key", Readable, type nullable text}, {"category", Readable, type nullable text}, {"tier", Readable, type nullable text}, {"support", Readable, type nullable text}}),
+				    Filled = Table.TransformColumns(Result, {{"change_id", each if _ = null or _ = "" then "None" else _, type text}, {"change_text", each if _ = null or _ = "" then "Not tied to a listed change" else _, type text}, {"positive_example", each if _ = null or _ = "" then "No praise quoted" else _, type text}, {"negative_example", each if _ = null or _ = "" then "No criticism quoted" else _, type text}})
 				in
-				    Result
+				    Filled
 
 	annotation PBI_ResultType = Table
 

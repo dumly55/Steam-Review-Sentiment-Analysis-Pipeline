@@ -52,6 +52,11 @@ table pbi_updates
 	measure 'Data notice color' = IF ( "Synthetic demo" IN VALUES ( pbi_updates[data_kind] ), "#FBB315", "#8B93A7" )
 		lineageTag: bb0ce4c4-4d0d-4055-b4a9-7ff9cdd0169f
 
+	measure 'Window ends' =
+			VAR e = SELECTEDVALUE ( pbi_updates[window_end_utc] )
+			RETURN IF ( ISBLANK ( e ), SELECTEDVALUE ( pbi_updates[window_status], "n/a" ), FORMAT ( e, "yyyy-mm-dd hh:nn" ) )
+		lineageTag: 00ab3821-0849-4964-b261-02c16e4b5dda
+
 	column update_id
 		dataType: int64
 		formatString: 0
@@ -172,9 +177,10 @@ table pbi_updates
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
 				    View = Source{[Schema = "public", Item = "pbi_updates"]}[Data],
 				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
-				    Result = Table.TransformColumns(View, {{"window_status", Readable, type nullable text}, {"run_status", Readable, type nullable text}, {"basis", Readable, type nullable text}})
+				    Result = Table.TransformColumns(View, {{"window_status", Readable, type nullable text}, {"run_status", Readable, type nullable text}, {"basis", Readable, type nullable text}}),
+				    Filled = Table.TransformColumns(Result, {{"basis", each if _ = null or _ = "" then "No usable source" else _, type text}})
 				in
-				    Result
+				    Filled
 
 	annotation PBI_ResultType = Table
 

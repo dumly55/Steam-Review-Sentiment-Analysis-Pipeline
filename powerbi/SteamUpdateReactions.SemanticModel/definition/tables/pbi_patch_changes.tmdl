@@ -38,9 +38,10 @@ table pbi_patch_changes
 		source =
 				let
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
-				    View = Source{[Schema = "public", Item = "pbi_patch_changes"]}[Data]
+				    View = Source{[Schema = "public", Item = "pbi_patch_changes"]}[Data],
+				    Filled = Table.TransformColumns(View, {{"section", each if _ = null or _ = "" then "No section heading" else _, type text}})
 				in
-				    View
+				    Filled
 
 	annotation PBI_ResultType = Table
 
