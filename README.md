@@ -17,14 +17,14 @@ No paid AI APIs. Everything runs locally.
 
 ## Tech stack
 
-| Layer | Tool |
-|---|---|
-| Ingestion / ETL | Python, Steam Web API |
-| Storage and analysis | PostgreSQL, SQL views |
+| Layer                    | Tool                                                      |
+| ------------------------ | --------------------------------------------------------- |
+| Ingestion / ETL          | Python, Steam Web API                                     |
+| Storage and analysis     | PostgreSQL, SQL views                                     |
 | NLP / sentiment analysis | Ollama (local LLM, e.g. Qwen3 8B), structured JSON output |
-| Control panel | Streamlit |
-| Reporting | Power BI Desktop |
-| Testing | pytest |
+| Control panel            | Streamlit                                                 |
+| Reporting                | Power BI Desktop                                          |
+| Testing                  | pytest                                                    |
 
 ## Project layout
 
@@ -109,6 +109,7 @@ A full window is large: a typical Helldivers 2 update has 1,000–3,000 English 
 **Windows.** Feedback belongs to an update when `release time <= created_at < next release time`, using exact UTC timestamps. The next release is found in the full catalog whether or not it is selected, so an unselected hotfix still ends the update before it. Feedback posted at the exact second of a release belongs to the newer update. The latest update runs until the run's cutoff and is marked ongoing.
 
 **Honest uncertainty.** A window is marked `uncertain` instead of guessed when:
+
 - the catalog could not be re-checked through the cutoff, so a newer release might exist (applies to the latest update)
 - any release has no timestamp
 - two distinct releases share the exact same timestamp; both are flagged and share the next boundary
@@ -128,11 +129,11 @@ Two independent collectors read each run's frozen window.
 
 Each page is stored together with a checkpoint, so stopping and resuming never loses or duplicates work. Each source ends with a status:
 
-| Status | Meaning |
-|---|---|
-| `complete` | Paging ended and the number collected reached Steam's own reported total. |
-| `partial` | Some pages were read, but a request failed, a cap or page limit was hit, or fewer items than reported were found. |
-| `unavailable` | Nothing could be read, or the announcement has no comment thread. |
+| Status          | Meaning                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `complete`    | Paging ended and the number collected reached Steam's own reported total.                                         |
+| `partial`     | Some pages were read, but a request failed, a cap or page limit was hit, or fewer items than reported were found. |
+| `unavailable` | Nothing could be read, or the announcement has no comment thread.                                                 |
 
 Only `complete` sources can receive a reception label. A blocked or unreadable page is never treated as "zero comments".
 
@@ -171,12 +172,12 @@ All counts, shares and labels are computed in SQL (`sql/views.sql`), never by th
 
 Source label, checked in this order (defaults from `config/analysis.json`):
 
-| Label | Rule |
-|---|---|
+| Label                 | Rule                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------ |
 | Insufficient feedback | Collection not complete, analysis coverage below 90%, or fewer than 20 qualifying authors. |
-| Positive | Positive authors / N ≥ 60% and (positive − negative) / N ≥ 20%. |
-| Negative | Negative authors / N ≥ 60% and (negative − positive) / N ≥ 20%. |
-| Mixed | Enough evidence, but neither rule above passes. |
+| Positive              | Positive authors / N ≥ 60% and (positive − negative) / N ≥ 20%.                         |
+| Negative              | Negative authors / N ≥ 60% and (negative − positive) / N ≥ 20%.                         |
+| Mixed                 | Enough evidence, but neither rule above passes.                                            |
 
 **Overall label.** If both sources are usable and agree, that label. If they disagree, Mixed. If only one is usable, its label marked "provisional, reviews only" or "provisional, comments only". If neither, Insufficient feedback. An update with an uncertain window gets "Uncertain window" instead of a verdict.
 
@@ -214,12 +215,12 @@ Put it in your client's user-level config so the password stays out of the repo.
 
 ## Roadmap
 
-- [x] Live checks of the Steam review, event and comment sources
-- [x] Update catalog with release-to-release feedback windows
-- [x] Review and update-page comment collectors with checkpoints
-- [x] Local LLM feature and sentiment extraction with validation and a durable cache
-- [x] SQL aggregation and reception labels, with a results preview and a synthetic demo
-- [x] Multi-update runs: progress by update and source, cancellation and resume from the control panel
+- [X] Live checks of the Steam review, event and comment sources
+- [X] Update catalog with release-to-release feedback windows
+- [X] Review and update-page comment collectors with checkpoints
+- [X] Local LLM feature and sentiment extraction with validation and a durable cache
+- [X] SQL aggregation and reception labels, with a results preview and a synthetic demo
+- [X] Multi-update runs: progress by update and source, cancellation and resume from the control panel
 - [ ] Power BI reporting views and report
 - [ ] Human-labeled validation set and measured model accuracy
 
