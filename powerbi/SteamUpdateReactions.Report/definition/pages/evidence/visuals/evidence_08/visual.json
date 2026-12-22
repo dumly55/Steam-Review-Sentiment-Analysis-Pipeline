@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "evidence_08",
+  "position": {
+    "x": 0,
+    "y": 140,
+    "z": 7000,
+    "width": 1280,
+    "height": 330,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "feature_key"
+                }
+              },
+              "queryRef": "pbi_evidence.feature_key",
+              "nativeQueryRef": "feature_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "sentiment"
+                }
+              },
+              "queryRef": "pbi_evidence.sentiment",
+              "nativeQueryRef": "sentiment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "tier"
+                }
+              },
+              "queryRef": "pbi_evidence.tier",
+              "nativeQueryRef": "tier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "evidence"
+                }
+              },
+              "queryRef": "pbi_evidence.evidence",
+              "nativeQueryRef": "evidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "change_text"
+                }
+              },
+              "queryRef": "pbi_evidence.change_text",
+              "nativeQueryRef": "change_text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "author_known"
+                }
+              },
+              "queryRef": "pbi_evidence.author_known",
+              "nativeQueryRef": "author_known"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "created_at_utc"
+                }
+              },
+              "queryRef": "pbi_evidence.created_at_utc",
+              "nativeQueryRef": "created_at_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_evidence"
+                    }
+                  },
+                  "Property": "permalink"
+                }
+              },
+              "queryRef": "pbi_evidence.permalink",
+              "nativeQueryRef": "permalink"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quoted evidence (mentions, not people)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "timeline_09",
+  "position": {
+    "x": 870,
+    "y": 440,
+    "z": 8000,
+    "width": 410,
+    "height": 280,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "day_number"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.day_number",
+              "nativeQueryRef": "day_number"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "Cumulative items"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.Cumulative items",
+              "nativeQueryRef": "Cumulative items"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumulative items'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

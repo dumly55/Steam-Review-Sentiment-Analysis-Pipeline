@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "timeline_06",
+  "position": {
+    "x": 0,
+    "y": 430,
+    "z": 5000,
+    "width": 860,
+    "height": 290,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "day_number"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.day_number",
+              "nativeQueryRef": "day_number"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "Positive text share"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.Positive text share",
+              "nativeQueryRef": "Positive text share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "Negative text share"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.Negative text share",
+              "nativeQueryRef": "Negative text share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of analyzed items with positive or negative text'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

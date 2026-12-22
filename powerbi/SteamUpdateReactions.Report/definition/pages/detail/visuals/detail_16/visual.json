@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "detail_16",
+  "position": {
+    "x": 530,
+    "y": 494,
+    "z": 15000,
+    "width": 750,
+    "height": 226,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_patch_changes"
+                    }
+                  },
+                  "Property": "change_number"
+                }
+              },
+              "queryRef": "pbi_patch_changes.change_number",
+              "nativeQueryRef": "change_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_patch_changes"
+                    }
+                  },
+                  "Property": "section"
+                }
+              },
+              "queryRef": "pbi_patch_changes.section",
+              "nativeQueryRef": "section"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_patch_changes"
+                    }
+                  },
+                  "Property": "text"
+                }
+              },
+              "queryRef": "pbi_patch_changes.text",
+              "nativeQueryRef": "text"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pbi_patch_changes"
+                  }
+                },
+                "Property": "change_number"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Patch-note changes given to the model'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
