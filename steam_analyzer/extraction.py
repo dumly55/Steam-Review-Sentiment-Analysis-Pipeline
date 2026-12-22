@@ -3,7 +3,7 @@
 Patch notes and feedback are untrusted data. An answer is accepted only if it matches the schema,
 echoes the right feedback ID, cites change IDs that exist in the notes, and quotes evidence that
 appears in the feedback (ignoring whitespace differences). Passing validation does not make an
-interpretation correct; accuracy is measured separately against human labels.
+interpretation correct; v_sentiment_check compares the sentiment with each reviewer's Steam thumbs.
 """
 
 import hashlib
