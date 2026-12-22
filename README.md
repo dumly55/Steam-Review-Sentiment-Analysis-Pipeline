@@ -11,7 +11,7 @@ Pick one or more Steam game updates (default game: Helldivers 2, app ID 553850).
 1. **Extracts**: collects Steam reviews and update-page comments posted while that update was the current one, up to the next release.
 2. **Transforms**: uses a local LLM (Ollama) to pull out which features players praised or criticized, with exact quoted evidence.
 3. **Loads and aggregates**: stores everything in PostgreSQL, where SQL counts distinct authors per feature and assigns reception labels using fixed rules.
-4. **Visualizes**: shows a preview in the control panel. The Power BI dashboard is next on the roadmap.
+4. **Visualizes**: shows the results in the control panel and in a four-page Power BI report.
 
 No paid AI APIs. Everything runs locally.
 
@@ -44,8 +44,9 @@ steam_analyzer/   Python package
   app.py            Streamlit control panel
 sql/              schema.sql (tables) and views.sql (all counting and labels)
 config/           analysis.json (thresholds, model settings, feature vocabulary) and release_overrides.json
+powerbi/          Power BI project: TMDL data model and the four report pages
 tests/            pytest tests; fixtures are labeled synthetic or real snapshot
-docs/             Verified source findings
+docs/             verified source findings, the Power BI guide, and the validation and data quality guide
 ```
 
 ## Setup (Windows)
@@ -183,6 +184,17 @@ Source label, checked in this order (defaults from `config/analysis.json`):
 
 These labels describe reception **among the analyzed feedback authors**. They are screening rules, not statistical significance, and feedback posted during an update's lifetime is not proof that the update caused it. Steam's recommendation share and the overall text sentiment are shown as separate measures and never decide the patch verdict.
 
+## Power BI report
+
+Open `powerbi/SteamUpdateReactions.pbip` in Power BI Desktop (free) and click **Refresh**. The project imports seven `pbi_` SQL views in Import mode, which only show the latest finished run of each update, so every relationship uses a single key. It has four pages:
+
+- **Update overview**: every analyzed update with its window, source labels and overall label.
+- **Update detail**: labels, author shares of N and the leading reasons with their denominators.
+- **Feedback timeline**: items per day since release and the share with positive or negative text.
+- **Evidence and coverage**: every quote with a link back to Steam, plus collection and exclusion counts.
+
+Import mode keeps a copy of the data. The Run button only updates PostgreSQL, so click **Refresh** in Power BI after a run finishes. Setup, the data model and why author totals stay blank are in [docs/power_bi.md](docs/power_bi.md).
+
 ## Synthetic demo
 
 `python -m steam_analyzer demo`, or the **Synthetic demo data** switch in the control panel, loads an invented game with three releases, a sale post, reviews, comment threads and prepared "model" answers, then runs the real pipeline on it. It is stored under a separate fake app ID, marked synthetic, and labeled on every screen. It shows each rule at work: a late comment, an eight-post commenter counted once, edits after the window, a non-English comment, a failed answer kept in the denominator, and two sources that disagree. None of it is a finding.
@@ -221,7 +233,7 @@ Put it in your client's user-level config so the password stays out of the repo.
 - [X] Local LLM feature and sentiment extraction with validation and a durable cache
 - [X] SQL aggregation and reception labels, with a results preview and a synthetic demo
 - [X] Multi-update runs: progress by update and source, cancellation and resume from the control panel
-- [ ] Power BI reporting views and report
+- [X] Power BI reporting views and a four-page report (TMDL data model)
 - [ ] Human-labeled validation set and measured model accuracy
 
 ## License
