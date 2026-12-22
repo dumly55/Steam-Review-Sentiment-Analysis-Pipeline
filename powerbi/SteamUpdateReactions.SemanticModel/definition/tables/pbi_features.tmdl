@@ -1,0 +1,168 @@
+table pbi_features
+
+	measure 'Feature authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[authors] ) )
+		formatString: #,0
+
+	measure 'Praise authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[positive_authors] ) )
+		formatString: #,0
+
+	measure 'Criticism authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[negative_authors] ) )
+		formatString: #,0
+
+	measure 'Divided authors' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[mixed_authors] ) )
+		formatString: #,0
+
+	measure 'Mention share' = IF ( COUNTROWS ( pbi_features ) = 1, SUM ( pbi_features[share] ) )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Share with denominator' =
+			IF (
+			    COUNTROWS ( pbi_features ) = 1,
+			    FORMAT ( SUM ( pbi_features[authors] ), "0" ) & " of "
+			        & FORMAT ( SUM ( pbi_features[analyzed_authors] ), "0" ) & " analyzed authors ("
+			        & FORMAT ( SUM ( pbi_features[share] ), "0%" ) & ")"
+			)
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column update_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: update_id
+
+	column source_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_type
+
+	column tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tier
+
+	column feature_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature_key
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column change_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: change_id
+
+	column authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: authors
+
+	column analyzed_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: analyzed_authors
+
+	column share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: share
+
+	column positive_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: positive_authors
+
+	column negative_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: negative_authors
+
+	column mixed_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: mixed_authors
+
+	column neutral_unclear_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: neutral_unclear_authors
+
+	column observations
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: observations
+
+	column unknown_author_observations
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: unknown_author_observations
+
+	column support
+		dataType: string
+		summarizeBy: none
+		sourceColumn: support
+
+	column positive_example
+		dataType: string
+		summarizeBy: none
+		sourceColumn: positive_example
+
+	column positive_example_link
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: positive_example_link
+
+	column negative_example
+		dataType: string
+		summarizeBy: none
+		sourceColumn: negative_example
+
+	column negative_example_link
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: negative_example_link
+
+	column any_example
+		dataType: string
+		summarizeBy: none
+		sourceColumn: any_example
+
+	column any_example_link
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: any_example_link
+
+	column change_text
+		dataType: string
+		summarizeBy: none
+		sourceColumn: change_text
+
+	partition pbi_features = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "public", Item = "pbi_features"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

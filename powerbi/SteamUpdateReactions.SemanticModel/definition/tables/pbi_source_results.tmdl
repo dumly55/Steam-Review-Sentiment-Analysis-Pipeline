@@ -1,0 +1,279 @@
+table pbi_source_results
+
+	measure 'Eligible items' = SUM ( pbi_source_results[eligible] )
+		formatString: #,0
+
+	measure 'Analyzed items' = SUM ( pbi_source_results[analyzed] )
+		formatString: #,0
+
+	measure 'Failed items' = SUM ( pbi_source_results[failed] )
+		formatString: #,0
+
+	measure 'Excluded items' = SUM ( pbi_source_results[excluded] )
+		formatString: #,0
+
+	measure 'Analysis coverage' = DIVIDE ( [Analyzed items], [Eligible items] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Cache hit rate' = DIVIDE ( SUM ( pbi_source_results[cache_hits] ), [Eligible items] )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Steam recommendation share' = DIVIDE ( SUM ( pbi_source_results[recommended] ), SUM ( pbi_source_results[with_recommendation] ) )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Analyzed authors' = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[analyzed_authors] ) )
+		formatString: #,0
+
+	measure 'Qualifying authors' = IF ( COUNTROWS ( pbi_source_results ) = 1, SUM ( pbi_source_results[qualifying_update_authors] ) )
+		formatString: #,0
+
+	measure 'Positive authors %' =
+			IF (
+			    COUNTROWS ( pbi_source_results ) = 1,
+			    DIVIDE ( SUM ( pbi_source_results[positive_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Negative authors %' =
+			IF (
+			    COUNTROWS ( pbi_source_results ) = 1,
+			    DIVIDE ( SUM ( pbi_source_results[negative_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Mixed authors %' =
+			IF (
+			    COUNTROWS ( pbi_source_results ) = 1,
+			    DIVIDE ( SUM ( pbi_source_results[mixed_authors] ), SUM ( pbi_source_results[qualifying_update_authors] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Source label' = SELECTEDVALUE ( pbi_source_results[label], "Select one update and source" )
+
+	measure 'Source label color' =
+			SWITCH (
+			    SELECTEDVALUE ( pbi_source_results[label] ),
+			    "Positive", "#0072B2",
+			    "Negative", "#D55E00",
+			    "Mixed", "#CC79A7",
+			    "#8A8A8A"
+			)
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column update_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: update_id
+
+	column source_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_type
+
+	column label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: label
+
+	column insufficient_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: insufficient_reason
+
+	column collection_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: collection_status
+
+	column capped
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: capped
+
+	column channels
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: channels
+
+	column reported_total
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: reported_total
+
+	column collection_detail
+		dataType: string
+		summarizeBy: none
+		sourceColumn: collection_detail
+
+	column collected
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: collected
+
+	column excluded
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded
+
+	column excluded_outside_window
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded_outside_window
+
+	column excluded_edited_after_window
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded_edited_after_window
+
+	column excluded_non_english
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded_non_english
+
+	column excluded_empty_text
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded_empty_text
+
+	column eligible
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: eligible
+
+	column eligible_uncertain_language
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: eligible_uncertain_language
+
+	column analyzed
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: analyzed
+
+	column failed
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: failed
+
+	column pending
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: pending
+
+	column cache_hits
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: cache_hits
+
+	column coverage
+		dataType: double
+		summarizeBy: none
+		sourceColumn: coverage
+
+	column analyzed_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: analyzed_authors
+
+	column unknown_author_items
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: unknown_author_items
+
+	column qualifying_update_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: qualifying_update_authors
+
+	column positive_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: positive_authors
+
+	column negative_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: negative_authors
+
+	column mixed_authors
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: mixed_authors
+
+	column recommended
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: recommended
+
+	column with_recommendation
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: with_recommendation
+
+	column recommendation_share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: recommendation_share
+
+	column text_positive
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_positive
+
+	column text_negative
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_negative
+
+	column text_mixed
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_mixed
+
+	column text_neutral_unclear
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_neutral_unclear
+
+	partition pbi_source_results = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "public", Item = "pbi_source_results"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,111 @@
+table pbi_daily_feedback
+
+	measure Items = SUM ( pbi_daily_feedback[eligible_items] )
+		formatString: #,0
+
+	measure 'Cumulative items' =
+			VAR lastDay = MAX ( pbi_daily_feedback[day_number] )
+			RETURN
+			    CALCULATE ( [Items], pbi_daily_feedback[day_number] <= lastDay )
+		formatString: #,0
+
+	measure 'Positive text share' = DIVIDE ( SUM ( pbi_daily_feedback[text_positive] ), SUM ( pbi_daily_feedback[analyzed_items] ) )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Negative text share' = DIVIDE ( SUM ( pbi_daily_feedback[text_negative] ), SUM ( pbi_daily_feedback[analyzed_items] ) )
+		formatString: 0.0%;-0.0%;0.0%
+
+	measure 'Daily recommendation share' =
+			DIVIDE (
+			    SUM ( pbi_daily_feedback[recommended] ),
+			    SUM ( pbi_daily_feedback[recommended] ) + SUM ( pbi_daily_feedback[not_recommended] )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+
+	column update_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: update_id
+
+	column source_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_type
+
+	column day_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: day_number
+
+	column day_start_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: day_start_utc
+
+	column eligible_items
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: eligible_items
+
+	column analyzed_items
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: analyzed_items
+
+	column failed_items
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: failed_items
+
+	column text_positive
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_positive
+
+	column text_negative
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_negative
+
+	column text_mixed
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_mixed
+
+	column text_neutral_unclear
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: text_neutral_unclear
+
+	column recommended
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: recommended
+
+	column not_recommended
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: not_recommended
+
+	partition pbi_daily_feedback = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "public", Item = "pbi_daily_feedback"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

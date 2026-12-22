@@ -1,0 +1,130 @@
+table pbi_updates
+
+	measure Updates = COUNTROWS ( pbi_updates )
+		formatString: #,0
+
+	measure 'Selected update' = SELECTEDVALUE ( pbi_updates[title], "Select one update" )
+
+	measure 'Overall label' = SELECTEDVALUE ( pbi_updates[overall_label], "Select one update" )
+
+	measure 'Overall label color' =
+			SWITCH (
+			    SELECTEDVALUE ( pbi_updates[overall_label] ),
+			    "Positive", "#0072B2",
+			    "Negative", "#D55E00",
+			    "Mixed", "#CC79A7",
+			    "#8A8A8A"
+			)
+
+	measure 'Data notice' =
+			IF (
+			    "Synthetic demo" IN VALUES ( pbi_updates[data_kind] ),
+			    "Includes the synthetic demo game: invented data, not real player feedback",
+			    "Live Steam data"
+			)
+
+	column update_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: update_id
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column game
+		dataType: string
+		summarizeBy: none
+		sourceColumn: game
+
+	column data_kind
+		dataType: string
+		summarizeBy: none
+		sourceColumn: data_kind
+
+	column title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: title
+
+	column version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: version
+
+	column release_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: release_type
+
+	column window_start_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: window_start_utc
+
+	column window_end_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: window_end_utc
+
+	column window_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: window_status
+
+	column as_of_utc
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: as_of_utc
+
+	column run_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_status
+
+	column capped_sample
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: capped_sample
+
+	column overall_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: overall_label
+
+	column basis
+		dataType: string
+		summarizeBy: none
+		sourceColumn: basis
+
+	column reviews_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reviews_label
+
+	column comments_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: comments_label
+
+	column caveats
+		dataType: string
+		summarizeBy: none
+		sourceColumn: caveats
+
+	partition pbi_updates = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "public", Item = "pbi_updates"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

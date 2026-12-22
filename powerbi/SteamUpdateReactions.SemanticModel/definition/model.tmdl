@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["PgServer", "PgDatabase", "pbi_updates", "pbi_sources", "pbi_source_results", "pbi_features", "pbi_daily_feedback", "pbi_evidence", "pbi_patch_changes"]
+
+ref table pbi_updates
+ref table pbi_sources
+ref table pbi_source_results
+ref table pbi_features
+ref table pbi_daily_feedback
+ref table pbi_evidence
+ref table pbi_patch_changes

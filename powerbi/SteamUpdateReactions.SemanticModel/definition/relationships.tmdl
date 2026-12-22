@@ -1,0 +1,35 @@
+relationship source_results_update_id
+	fromColumn: pbi_source_results.update_id
+	toColumn: pbi_updates.update_id
+
+relationship features_update_id
+	fromColumn: pbi_features.update_id
+	toColumn: pbi_updates.update_id
+
+relationship daily_feedback_update_id
+	fromColumn: pbi_daily_feedback.update_id
+	toColumn: pbi_updates.update_id
+
+relationship evidence_update_id
+	fromColumn: pbi_evidence.update_id
+	toColumn: pbi_updates.update_id
+
+relationship patch_changes_update_id
+	fromColumn: pbi_patch_changes.update_id
+	toColumn: pbi_updates.update_id
+
+relationship source_results_source_type
+	fromColumn: pbi_source_results.source_type
+	toColumn: pbi_sources.source_type
+
+relationship features_source_type
+	fromColumn: pbi_features.source_type
+	toColumn: pbi_sources.source_type
+
+relationship daily_feedback_source_type
+	fromColumn: pbi_daily_feedback.source_type
+	toColumn: pbi_sources.source_type
+
+relationship evidence_source_type
+	fromColumn: pbi_evidence.source_type
+	toColumn: pbi_sources.source_type
