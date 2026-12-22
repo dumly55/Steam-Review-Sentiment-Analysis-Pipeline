@@ -2,7 +2,7 @@
 
 **LLM-powered player feedback analytics for Steam game updates.** Python ETL · PostgreSQL · SQL · local NLP with Ollama · Streamlit · Power BI
 
-> **Status: Phase 3 (one update end to end) works on live data.** A run collects Steam reviews and announcement comments for each selected update's window, analyzes them with a local model, and computes source and overall reception labels in SQL. The control panel shows a results preview. Live runs so far were capped samples used to verify the pipeline, so there are **no published findings yet**, and model accuracy has **not been validated** against human labels. See [docs/source_findings.md](docs/source_findings.md) for what was verified against live Steam data.
+> **Status: the full pipeline works on live data; model validation is pending.** Collection, local AI analysis, SQL labels, the control panel and the Power BI report all run end to end. The first full example run (Helldivers 2 update 7.2.2: 4,863 reviews and comments collected, 4,267 analyzed) is written up in [docs/example_run.md](docs/example_run.md). Model accuracy has **not been measured against human labels yet**, so every AI-derived label is exploratory (see [Model validation and data quality](#model-validation-and-data-quality)). What was verified against live Steam data is in [docs/source_findings.md](docs/source_findings.md).
 
 ## What it does
 
@@ -47,7 +47,7 @@ sql/              schema.sql (tables) and views.sql (all counting and labels)
 config/           analysis.json (thresholds, model settings, feature vocabulary) and release_overrides.json
 powerbi/          Power BI project: TMDL data model and the four report pages
 tests/            pytest tests; fixtures are labeled synthetic or real snapshot
-docs/             verified source findings, the Power BI guide, and the validation and data quality guide
+docs/             verified source findings, an example run, the Power BI guide, and the validation and data quality guide
 ```
 
 ## Setup (Windows)
@@ -253,6 +253,7 @@ Put it in your client's user-level config so the password stays out of the repo.
 - [X] Power BI reporting views and a four-page report (TMDL data model)
 - [X] Any Steam game, added by pasting its store link
 - [X] Data quality checks and a blind labeling and scoring workflow
+- [X] A full example run on live data ([docs/example_run.md](docs/example_run.md))
 - [ ] Human-labeled validation set and measured model accuracy
 
 ## License
