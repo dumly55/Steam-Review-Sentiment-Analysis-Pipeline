@@ -10,18 +10,38 @@ table pbi_updates
 	measure 'Overall label color' =
 			SWITCH (
 			    SELECTEDVALUE ( pbi_updates[overall_label] ),
-			    "Positive", "#0072B2",
-			    "Negative", "#D55E00",
-			    "Mixed", "#CC79A7",
-			    "#8A8A8A"
+			    "Positive", "#338CED",
+			    "Negative", "#E76624",
+			    "Mixed", "#00A888",
+			    "#8B93A7"
+			)
+
+	measure 'Reviews label color' =
+			SWITCH (
+			    SELECTEDVALUE ( pbi_updates[reviews_label] ),
+			    "Positive", "#338CED",
+			    "Negative", "#E76624",
+			    "Mixed", "#00A888",
+			    "#8B93A7"
+			)
+
+	measure 'Comments label color' =
+			SWITCH (
+			    SELECTEDVALUE ( pbi_updates[comments_label] ),
+			    "Positive", "#338CED",
+			    "Negative", "#E76624",
+			    "Mixed", "#00A888",
+			    "#8B93A7"
 			)
 
 	measure 'Data notice' =
 			IF (
 			    "Synthetic demo" IN VALUES ( pbi_updates[data_kind] ),
-			    "Includes the synthetic demo game: invented data, not real player feedback",
+			    "Includes invented demo data",
 			    "Live Steam data"
 			)
+
+	measure 'Data notice color' = IF ( "Synthetic demo" IN VALUES ( pbi_updates[data_kind] ), "#FBB315", "#8B93A7" )
 
 	column update_id
 		dataType: int64
@@ -123,8 +143,10 @@ table pbi_updates
 		source =
 				let
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
-				    View = Source{[Schema = "public", Item = "pbi_updates"]}[Data]
+				    View = Source{[Schema = "public", Item = "pbi_updates"]}[Data],
+				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
+				    Result = Table.TransformColumns(View, {{"window_status", Readable, type nullable text}, {"run_status", Readable, type nullable text}, {"basis", Readable, type nullable text}})
 				in
-				    View
+				    Result
 
 	annotation PBI_ResultType = Table

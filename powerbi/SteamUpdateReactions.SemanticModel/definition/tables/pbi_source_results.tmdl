@@ -53,10 +53,10 @@ table pbi_source_results
 	measure 'Source label color' =
 			SWITCH (
 			    SELECTEDVALUE ( pbi_source_results[label] ),
-			    "Positive", "#0072B2",
-			    "Negative", "#D55E00",
-			    "Mixed", "#CC79A7",
-			    "#8A8A8A"
+			    "Positive", "#338CED",
+			    "Negative", "#E76624",
+			    "Mixed", "#00A888",
+			    "#8B93A7"
 			)
 
 	column run_id
@@ -187,6 +187,7 @@ table pbi_source_results
 
 	column coverage
 		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
 		summarizeBy: none
 		sourceColumn: coverage
 
@@ -272,8 +273,10 @@ table pbi_source_results
 		source =
 				let
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
-				    View = Source{[Schema = "public", Item = "pbi_source_results"]}[Data]
+				    View = Source{[Schema = "public", Item = "pbi_source_results"]}[Data],
+				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
+				    Result = Table.TransformColumns(View, {{"collection_status", Readable, type nullable text}, {"insufficient_reason", Readable, type nullable text}})
 				in
-				    View
+				    Result
 
 	annotation PBI_ResultType = Table

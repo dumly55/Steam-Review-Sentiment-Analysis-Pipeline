@@ -87,8 +87,10 @@ table pbi_evidence
 		source =
 				let
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
-				    View = Source{[Schema = "public", Item = "pbi_evidence"]}[Data]
+				    View = Source{[Schema = "public", Item = "pbi_evidence"]}[Data],
+				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
+				    Result = Table.TransformColumns(View, {{"feature_key", Readable, type nullable text}, {"sentiment", Readable, type nullable text}, {"tier", Readable, type nullable text}})
 				in
-				    View
+				    Result
 
 	annotation PBI_ResultType = Table

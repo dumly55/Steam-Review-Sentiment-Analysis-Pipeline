@@ -74,6 +74,7 @@ table pbi_features
 
 	column share
 		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
 		summarizeBy: none
 		sourceColumn: share
 
@@ -161,8 +162,10 @@ table pbi_features
 		source =
 				let
 				    Source = PostgreSQL.Database(PgServer, PgDatabase),
-				    View = Source{[Schema = "public", Item = "pbi_features"]}[Data]
+				    View = Source{[Schema = "public", Item = "pbi_features"]}[Data],
+				    Readable = (t) => if t is text and t <> "" then let s = Text.Trim(Text.Replace(" " & Text.Replace(t, "_", " ") & " ", " ui ", " UI ")) in Text.Upper(Text.Start(s, 1)) & Text.Middle(s, 1) else t,
+				    Result = Table.TransformColumns(View, {{"feature_key", Readable, type nullable text}, {"category", Readable, type nullable text}, {"tier", Readable, type nullable text}, {"support", Readable, type nullable text}})
 				in
-				    View
+				    Result
 
 	annotation PBI_ResultType = Table
