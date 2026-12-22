@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SteamUpdateReactions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "caa2ffcc-33c4-4a13-80c3-e86dd0d26546"
+  }
+}

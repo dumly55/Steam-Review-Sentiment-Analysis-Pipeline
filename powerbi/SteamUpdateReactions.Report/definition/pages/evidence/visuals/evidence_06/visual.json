@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "evidence_06",
   "position": {
     "x": 640,
     "y": 80,
     "z": 5000,
-    "width": 196,
     "height": 60,
+    "width": 196,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "pbi_evidence.tier",
               "nativeQueryRef": "tier",
+              "active": true,
               "displayName": "Tier"
             }
           ]

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "evidence_03",
   "position": {
     "x": 16,
     "y": 80,
     "z": 2000,
-    "width": 196,
     "height": 60,
+    "width": 196,
     "tabOrder": 2000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "pbi_updates.title",
               "nativeQueryRef": "title",
+              "active": true,
               "displayName": "Update"
             }
           ]

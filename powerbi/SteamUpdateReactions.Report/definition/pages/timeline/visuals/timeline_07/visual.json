@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "timeline_07",
   "position": {
     "x": 16,
     "y": 432,
     "z": 6000,
-    "width": 820,
     "height": 272,
+    "width": 820,
     "tabOrder": 6000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "pbi_daily_feedback.day_number",
               "nativeQueryRef": "day_number",
+              "active": true,
               "displayName": "Day since release"
             }
           ]

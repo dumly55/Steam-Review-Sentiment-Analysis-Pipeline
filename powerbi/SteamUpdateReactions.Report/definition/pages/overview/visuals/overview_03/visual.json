@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_03",
   "position": {
     "x": 16,
     "y": 80,
     "z": 2000,
-    "width": 320,
     "height": 60,
+    "width": 320,
     "tabOrder": 2000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "pbi_updates.game",
               "nativeQueryRef": "game",
+              "active": true,
               "displayName": "Game"
             }
           ]

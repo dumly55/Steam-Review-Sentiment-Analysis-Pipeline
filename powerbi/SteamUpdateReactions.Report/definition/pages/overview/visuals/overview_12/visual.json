@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_12",
   "position": {
     "x": 924,
     "y": 502,
     "z": 11000,
-    "width": 340,
     "height": 202,
+    "width": 340,
     "tabOrder": 11000
   },
   "visual": {
@@ -28,25 +28,8 @@
               },
               "queryRef": "pbi_updates.title",
               "nativeQueryRef": "title",
+              "active": true,
               "displayName": "Update"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_source_results"
-                    }
-                  },
-                  "Property": "Eligible items"
-                }
-              },
-              "queryRef": "pbi_source_results.Eligible items",
-              "nativeQueryRef": "Eligible items"
             }
           ]
         },
@@ -66,6 +49,24 @@
               "queryRef": "pbi_sources.source_name",
               "nativeQueryRef": "source_name",
               "displayName": "Source"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_source_results"
+                    }
+                  },
+                  "Property": "Eligible items"
+                }
+              },
+              "queryRef": "pbi_source_results.Eligible items",
+              "nativeQueryRef": "Eligible items"
             }
           ]
         }

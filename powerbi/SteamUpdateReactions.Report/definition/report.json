@@ -1,14 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "customTheme": {
       "name": "SteamUpdateReactions.json",
-      "type": "RegisteredResources",
       "reportVersionAtImport": {
-        "visual": "2.8.0",
-        "page": "2.1.0",
-        "report": "3.2.0"
-      }
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
     }
   },
   "resourcePackages": [
@@ -23,5 +23,9 @@
         }
       ]
     }
-  ]
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
 }

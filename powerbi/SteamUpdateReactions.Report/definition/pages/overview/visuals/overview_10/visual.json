@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "overview_10",
   "position": {
     "x": 16,
     "y": 240,
     "z": 9000,
-    "width": 1248,
     "height": 250,
+    "width": 1248,
     "tabOrder": 9000
   },
   "visual": {
@@ -437,6 +437,11 @@
               }
             }
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },

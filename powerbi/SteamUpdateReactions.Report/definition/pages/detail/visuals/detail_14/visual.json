@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "detail_14",
   "position": {
     "x": 16,
     "y": 248,
     "z": 13000,
-    "width": 380,
     "height": 228,
+    "width": 380,
     "tabOrder": 13000
   },
   "visual": {
@@ -28,7 +28,27 @@
               },
               "queryRef": "pbi_features.feature_key",
               "nativeQueryRef": "feature_key",
+              "active": true,
               "displayName": "Reason"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_features"
+                    }
+                  },
+                  "Property": "Share with denominator"
+                }
+              },
+              "queryRef": "pbi_features.Share with denominator",
+              "nativeQueryRef": "Share with denominator",
+              "displayName": "Share"
             }
           ]
         },
@@ -78,25 +98,6 @@
               "queryRef": "pbi_features.Divided authors",
               "nativeQueryRef": "Divided authors",
               "displayName": "Divided"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_features"
-                    }
-                  },
-                  "Property": "Share with denominator"
-                }
-              },
-              "queryRef": "pbi_features.Share with denominator",
-              "nativeQueryRef": "Share with denominator",
-              "displayName": "Share"
             }
           ]
         }

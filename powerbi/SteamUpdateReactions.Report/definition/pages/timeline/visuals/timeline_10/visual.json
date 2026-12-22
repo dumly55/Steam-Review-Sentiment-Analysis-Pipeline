@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "timeline_10",
   "position": {
     "x": 848,
     "y": 392,
     "z": 9000,
-    "width": 416,
     "height": 312,
+    "width": 416,
     "tabOrder": 9000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "pbi_daily_feedback.day_number",
               "nativeQueryRef": "day_number",
+              "active": true,
               "displayName": "Day since release"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pbi_daily_feedback"
-                    }
-                  },
-                  "Property": "Cumulative items"
-                }
-              },
-              "queryRef": "pbi_daily_feedback.Cumulative items",
-              "nativeQueryRef": "Cumulative items",
-              "displayName": "Items"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "pbi_sources.source_name",
               "nativeQueryRef": "source_name",
               "displayName": "Source"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pbi_daily_feedback"
+                    }
+                  },
+                  "Property": "Cumulative items"
+                }
+              },
+              "queryRef": "pbi_daily_feedback.Cumulative items",
+              "nativeQueryRef": "Cumulative items",
+              "displayName": "Items"
             }
           ]
         }

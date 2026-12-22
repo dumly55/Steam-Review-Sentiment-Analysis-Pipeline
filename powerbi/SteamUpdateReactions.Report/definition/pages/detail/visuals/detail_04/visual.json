@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "detail_04",
   "position": {
     "x": 448,
     "y": 80,
     "z": 3000,
-    "width": 260,
     "height": 60,
+    "width": 260,
     "tabOrder": 3000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "pbi_sources.source_name",
               "nativeQueryRef": "source_name",
+              "active": true,
               "displayName": "Source"
             }
           ]
